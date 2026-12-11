@@ -1,0 +1,21 @@
+{# Bir başvuru satırının işlem butonları. Kullanım: {% with b=... %}{% include "_basvuru_islemleri.html" %}{% endwith %}
+   "geri" alanı, işlemden sonra kullanıcının aynı sayfaya dönmesini sağlar. #}
+<div class="d-inline-flex gap-1">
+    {% if b.basvuru_durumu == 'beklemede' %}
+    <form method="post" action="{{ url_for('basvurular.kabul', basvuru_id=b.basvuru_id) }}"
+          onsubmit="return confirm('Başvuru kabul edilsin ve staj kaydı oluşturulsun mu?');">
+        <input type="hidden" name="geri" value="{{ request.full_path }}">
+        <button class="btn btn-sm btn-success" title="Kabul et"><i class="bi bi-check-lg"></i></button>
+    </form>
+    <form method="post" action="{{ url_for('basvurular.red', basvuru_id=b.basvuru_id) }}"
+          onsubmit="return confirm('Başvuru reddedilsin mi?');">
+        <input type="hidden" name="geri" value="{{ request.full_path }}">
+        <button class="btn btn-sm btn-outline-warning" title="Reddet"><i class="bi bi-x-lg"></i></button>
+    </form>
+    {% endif %}
+    <form method="post" action="{{ url_for('basvurular.sil', basvuru_id=b.basvuru_id) }}"
+          onsubmit="return confirm('Başvuru silinsin mi?');">
+        <input type="hidden" name="geri" value="{{ request.full_path }}">
+        <button class="btn btn-sm btn-outline-danger" title="Sil"><i class="bi bi-trash"></i></button>
+    </form>
+</div>

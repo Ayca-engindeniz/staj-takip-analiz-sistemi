@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block baslik %}Yeni başvuru · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small"><a href="{{ url_for('basvurular.liste') }}">Başvurular</a> / Yeni başvuru</nav>
+<h1 class="h3 mb-3">Yeni başvuru</h1>
+
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label class="form-label">Öğrenci no *</label>
+            <input name="ogrenci_no" class="form-control" maxlength="9" value="{{ v.ogrenci_no or '' }}" placeholder="örn. 241041040">
+        </div>
+        <div class="col-md-9">
+            <label class="form-label">İlan * <span class="text-muted small">(sadece başvurusu açık ilanlar)</span></label>
+            <select name="ilan_id" class="form-select">
+                <option value="">Seçin...</option>
+                {% for i in ilanlar %}
+                <option value="{{ i.ilan_id }}" {% if v.ilan_id == i.ilan_id %}selected{% endif %}>
+                    {{ i.baslik }} — {{ i.firma_adi }} (son başvuru {{ i.son_basvuru_tarihi.strftime('%d.%m.%Y') }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-12">
+            <label class="form-label">Ön yazı</label>
+            <textarea name="on_yazi" class="form-control" rows="3" maxlength="1000">{{ v.on_yazi or '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-send"></i> Başvur</button>
+        <a href="{{ url_for('basvurular.liste') }}" class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+    <p class="text-muted small mt-3 mb-0">Başvuru tarihi ve "beklemede" durumu veritabanı tarafından otomatik verilir (DEFAULT).</p>
+</form>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block baslik %}Staj: {{ s.ogrenci_adi }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small"><a href="{{ url_for('stajlar.liste') }}">Stajlar</a> / {{ s.ogrenci_adi }} – {{ s.firma_adi }}</nav>
+
+{% set renk = {"devam ediyor": "primary", "tamamlandı": "success", "iptal": "secondary"}[s.staj_durumu] %}
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">{{ s.baslik }} <span class="badge text-bg-{{ renk }} fs-6 align-middle">{{ s.staj_durumu }}</span></h1>
+        <div class="text-muted">
+            <a href="{{ url_for('ogrenciler.detay', ogrenci_id=s.ogrenci_id) }}">{{ s.ogrenci_adi }}</a> ({{ s.bolum_adi }})
+            &rarr; <a href="{{ url_for('firmalar.detay', firma_id=s.firma_id) }}">{{ s.firma_adi }}</a>
+        </div>
+    </div>
+    <form method="post" action="{{ url_for('stajlar.sil', staj_id=s.staj_id) }}" onsubmit="return confirm('Staj kaydı silinsin mi?');">
+        <button class="btn btn-outline-danger"><i class="bi bi-trash"></i> Sil</button>
+    </form>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-5">
+        <div class="card mb-3">
+            <div class="card-header">Staj bilgileri</div>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Staj türü</span>{{ s.staj_turu }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Tarihler</span>{{ s.baslangic_tarihi.strftime('%d.%m.%Y') }} – {{ s.bitis_tarihi.strftime('%d.%m.%Y') }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">İş günü</span>{{ s.is_gunu }} (bölümün zorunlu staj süresi: {{ s.zorunlu_staj_gunu }})</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Danışman</span>{{ s.danisman }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Şehir / sektör</span>{{ s.sehir_adi }} / {{ s.sektor_adi }}</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="card-header">Durumu değiştir</div>
+            <div class="card-body">
+                <form method="post" action="{{ url_for('stajlar.durum', staj_id=s.staj_id) }}" class="d-flex gap-2">
+                    <select name="durum" class="form-select form-select-sm">
+                        {% for d in durumlar %}<option value="{{ d }}" {% if d == s.staj_durumu %}selected{% endif %}>{{ d }}</option>{% endfor %}
+                    </select>
+                    <button class="btn btn-sm btn-outline-primary text-nowrap">Güncelle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between">
+                <span>Değerlendirme</span>
+                {% if d and d.sonuc %}
+                <span class="badge text-bg-{{ 'success' if d.sonuc == 'geçti' else 'danger' }}">{{ d.sonuc }}</span>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                {% if s.staj_durumu != 'tamamlandı' %}
+                <div class="alert alert-warning small mb-3">
+                    Bu staj henüz tamamlanmadı. Değerlendirme girebilmek için önce durumu <strong>tamamlandı</strong> yapın.
+                </div>
+                {% endif %}
+                {% if d %}
+                <p class="small text-muted mb-3">
+                    Son güncelleme: {{ d.degerlendirme_tarihi.strftime('%d.%m.%Y') }}
+                    {% if s.genel_puan is not none %} &middot; Genel puan: <strong>{{ s.genel_puan }}</strong>{% endif %}
+                </p>
+                {% endif %}
+                <form method="post" action="{{ url_for('stajlar.degerlendirme', staj_id=s.staj_id) }}">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label small">Firma puanı * (0-100)</label>
+                            <input name="firma_puani" class="form-control" value="{{ d.firma_puani if d else '' }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">Danışman puanı (0-100)</label>
+                            <input name="akademisyen_puani" class="form-control" value="{{ d.akademisyen_puani if d and d.akademisyen_puani is not none else '' }}">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label small">Öğrenci memnuniyeti (1-5)</label>
+                            <input name="ogrenci_memnuniyeti" class="form-control" value="{{ d.ogrenci_memnuniyeti if d and d.ogrenci_memnuniyeti is not none else '' }}">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small">Açıklama</label>
+                            <textarea name="aciklama" class="form-control" rows="2" maxlength="500">{{ d.aciklama if d and d.aciklama else '' }}</textarea>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary mt-3"><i class="bi bi-check-lg"></i> {{ "Güncelle" if d else "Kaydet" }}</button>
+                    <p class="text-muted small mt-2 mb-0">Firma ve danışman puanlarının ortalaması {{ gecme_notu }} ve üzeriyse staj "geçti" sayılır.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

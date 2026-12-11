@@ -77,6 +77,25 @@ def calistir(sql, parametreler=()):
         baglanti.close()
 
 
+def islem(komutlar):
+    """Birden fazla INSERT/UPDATE/DELETE komutunu TEK BİR TRANSACTION içinde çalıştırır.
+    komutlar: [(sql, parametreler), (sql, parametreler), ...]
+    Ya hepsi birden kaydedilir ya da biri hata verirse hiçbiri kaydedilmez.
+    Örnek: başvuruyu kabul etmek + staj kaydı oluşturmak birlikte olmalı;
+    biri olup diğeri olmazsa veri tutarsız kalır."""
+    baglanti = baglanti_al()
+    try:
+        imlec = baglanti.cursor()
+        for sql, parametreler in komutlar:
+            imlec.execute(sql, parametreler)
+        baglanti.commit()
+    except Exception:
+        baglanti.rollback()
+        raise
+    finally:
+        baglanti.close()
+
+
 # ---------------------------------------------------------------------------
 # İŞ KURALLARI: Veritabanındaki kısıtların kullanıcıya gösterilecek mesajları.
 # Kısıt isimleri 01_Veritabani_ve_Tablolar.sql dosyasındakilerle aynıdır.

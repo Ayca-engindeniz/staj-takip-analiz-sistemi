@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block baslik %}Başvurular · Staj Takip{% endblock %}
+
+{% block icerik %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-send"></i> Başvurular</h1>
+    <a href="{{ url_for('basvurular.yeni') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni başvuru</a>
+</div>
+
+<!-- Durumlara göre özet (filtreye uyan başvurular) -->
+<div class="row g-2 mb-3">
+    {% for d, renk in [("beklemede", "warning"), ("kabul", "success"), ("red", "danger"), ("geri çekildi", "secondary")] %}
+    <div class="col-6 col-md-3">
+        <a class="card card-body py-2 text-decoration-none border-{{ renk }}" href="{{ url_for('basvurular.liste', durum=d) }}">
+            <span class="small text-muted">{{ d|capitalize }}</span>
+            <span class="fs-5 fw-semibold text-{{ renk }}-emphasis">{{ ozet.get(d, 0) }}</span>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Ara (öğrenci, firma, ilan)</label>
+            <input type="text" name="arama" class="form-control" value="{{ f.arama or '' }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Durum</label>
+            <select name="durum" class="form-select">
+                <option value="">Tümü</option>
+                {% for d in durumlar %}<option value="{{ d }}" {% if f.durum == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label small">Öğrencinin bölümü</label>
+            <select name="bolum_id" class="form-select">
+                <option value="">Tümü</option>
+                {% for b in bolumler %}<option value="{{ b.bolum_id }}" {% if f.bolum_id == b.bolum_id %}selected{% endif %}>{{ b.bolum_adi }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Firmanın sektörü</label>
+            <select name="sektor" class="form-select">
+                <option value="">Tümü</option>
+                {% for s in sektorler %}<option value="{{ s }}" {% if f.sektor == s %}selected{% endif %}>{{ s }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Staj türü</label>
+            <select name="staj_turu" class="form-select">
+                <option value="">Tümü</option>
+                {% for t in ["Yaz stajı", "Dönem içi", "Uzaktan"] %}<option value="{{ t }}" {% if f.staj_turu == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Başvuru tarihi (başlangıç)</label>
+            <input type="date" name="tarih_bas" class="form-control" value="{{ f.tarih_bas or '' }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Başvuru tarihi (bitiş)</label>
+            <input type="date" name="tarih_bit" class="form-control" value="{{ f.tarih_bit or '' }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Sırala</label>
+            <select name="sirala" class="form-select">
+                {% for kod, ad in [("yeni", "En yeni"), ("eski", "En eski"), ("gno", "GNO"), ("ogrenci", "Öğrenci adı")] %}
+                <option value="{{ kod }}" {% if f.sirala == kod %}selected{% endif %}>{{ ad }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="mt-2 d-flex gap-2">
+        <button class="btn btn-outline-primary btn-sm"><i class="bi bi-funnel"></i> Filtrele</button>
+        <a href="{{ url_for('basvurular.liste') }}" class="btn btn-outline-secondary btn-sm">Temizle</a>
+    </div>
+</form>
+
+{% if basvurular %}
+<div class="table-responsive card">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr><th>Tarih</th><th>Öğrenci</th><th>Bölüm</th><th>GNO</th><th>İlan</th><th>Firma</th><th>Tür</th><th>Durum</th><th class="text-end">İşlemler</th></tr>
+        </thead>
+        <tbody>
+        {% for b in basvurular %}
+            {% set renk = {"kabul": "success", "red": "danger", "beklemede": "warning", "geri çekildi": "secondary"}[b.basvuru_durumu] %}
+            <tr>
+                <td class="text-nowrap">{{ b.basvuru_tarihi.strftime('%d.%m.%Y') }}</td>
+                <td><a href="{{ url_for('ogrenciler.detay', ogrenci_id=b.ogrenci_id) }}">{{ b.ogrenci_adi }}</a><div class="small text-muted">{{ b.ogrenci_no }}</div></td>
+                <td>{{ b.bolum_adi }}</td>
+                <td>{{ b.gno if b.gno is not none else '—' }}</td>
+                <td><a href="{{ url_for('ilanlar.detay', ilan_id=b.ilan_id) }}">{{ b.baslik }}</a></td>
+                <td>{{ b.firma_adi }}</td>
+                <td>{{ b.staj_turu }}</td>
+                <td><span class="badge text-bg-{{ renk }}">{{ b.basvuru_durumu }}</span></td>
+                <td class="text-end">{% include "_basvuru_islemleri.html" %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include "_sayfalama.html" %}
+{% else %}
+<div class="alert alert-info"><i class="bi bi-info-circle"></i> Aradığınız kriterlere uygun başvuru bulunamadı.</div>
+{% endif %}
+{% endblock %}

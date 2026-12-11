@@ -1,6 +1,7 @@
 """Birden fazla sayfada kullanılan küçük yardımcı fonksiyonlar."""
 
 import math
+from datetime import date, timedelta
 
 SAYFA_BOYUTU = 25   # Listelerde bir sayfada gösterilecek kayıt sayısı
 
@@ -22,6 +23,25 @@ def sayiya_cevir(deger, tur=int):
         return tur(deger.replace(",", "."))
     except ValueError:
         return None
+
+
+def tarihe_cevir(deger):
+    """HTML tarih kutusundan gelen '2026-12-31' metnini tarihe çevirir. Hatalıysa None."""
+    deger = bos_ise_none(deger)
+    try:
+        return date.fromisoformat(deger) if deger else None
+    except ValueError:
+        return None
+
+
+def is_gunu_say(baslangic, bitis):
+    """İki tarih arasındaki hafta içi gün sayısı (iki tarih de dahil)."""
+    gun, sayi = baslangic, 0
+    while gun <= bitis:
+        if gun.weekday() < 5:      # 0=Pazartesi ... 4=Cuma
+            sayi += 1
+        gun += timedelta(days=1)
+    return sayi
 
 
 class Sayfalama:

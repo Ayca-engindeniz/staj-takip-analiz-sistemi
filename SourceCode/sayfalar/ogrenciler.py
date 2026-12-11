@@ -128,7 +128,7 @@ def detay(ogrenci_id):
     """, (ogrenci_id,))
 
     stajlar = db.sorgula("""
-        SELECT firma_adi, baslik, baslangic_tarihi, bitis_tarihi, is_gunu,
+        SELECT staj_id, firma_adi, baslik, baslangic_tarihi, bitis_tarihi, is_gunu,
                staj_durumu, genel_puan, sonuc
         FROM vw_staj_ozet
         WHERE ogrenci_id = ?
