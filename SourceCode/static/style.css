@@ -1,0 +1,14 @@
+/* Uygulamaya özel küçük stil ayarları (geri kalanı Bootstrap'ten gelir) */
+body {
+    background-color: #f5f7fb;
+}
+
+.kpi-kart {
+    border: 0;
+    border-left: 4px solid var(--bs-primary);
+    border-radius: 0;
+}
+
+.table thead th {
+    white-space: nowrap;
+}

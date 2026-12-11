@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block icerik %}
+<div class="card border-danger">
+    <div class="card-body">
+        <h1 class="h4 text-danger"><i class="bi bi-exclamation-triangle"></i> {{ baslik }}</h1>
+        <p class="mb-3">{{ mesaj }}</p>
+        <a href="{{ url_for('anasayfa') }}" class="btn btn-outline-primary btn-sm">Ana sayfaya dön</a>
+    </div>
+</div>
+{% endblock %}

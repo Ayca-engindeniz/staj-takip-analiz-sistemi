@@ -2,3 +2,4 @@ pandas
 Faker
 pyodbc
 python-dotenv
+Flask
