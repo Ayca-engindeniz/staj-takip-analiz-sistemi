@@ -1,0 +1,125 @@
+﻿firma_id,firma_adi,vergi_no,sektor_id,sehir_id,calisan_sayisi,eposta,telefon,web_sitesi,aktif_mi,kayit_tarihi
+1,Aslan Dijital A.Ş.,3079912714,1,35,57,ik@aslandijital.com.tr,03120577883,www.aslandijital.com.tr,1,2023-06-08 14:44:00
+2,Şensoy Makine Ltd. Şti.,1027819891,8,7,23,ik@sensoymakine.com.tr,02242633626,www.sensoymakine.com.tr,1,2023-11-08 12:06:00
+3,Şensoy Tasarım A.Ş.,1403563780,11,34,111,ik@sensoytasarim.com.tr,02422672063,www.sensoytasarim.com.tr,0,2023-06-18 10:12:00
+4,Aksu Elektronik A.Ş.,5363167374,7,35,50,ik@aksuelektronik.com.tr,02124790836,,1,2024-11-10 13:40:00
+5,Ertaş Proje Ltd. Şti.,5760184094,11,34,164,ik@ertasproje.com.tr,02168961543,www.ertasproje.com.tr,1,2023-08-24 17:46:00
+6,Çorlu İlaç A.Ş.,6036621573,12,10,58,ik@corluilac.com.tr,02169945522,www.corluilac.com.tr,1,2025-01-31 09:38:00
+7,Yıldırım İnşaat A.Ş.,4080147511,5,34,43,ik@yildiriminsaat.com.tr,02243470273,www.yildiriminsaat.com.tr,1,2025-11-17 17:07:00
+8,Ergül Enerji Ltd. Şti.,9213091390,6,34,62,ik@ergulenerji.com.tr,02423160396,www.ergulenerji.com.tr,1,2024-04-03 09:49:00
+9,Erdoğan Eğitim Ltd. Şti.,9305447837,14,34,43,ik@erdoganegitim.com.tr,02324377907,www.erdoganegitim.com.tr,1,2025-04-11 14:21:00
+10,Korutürk Teknoloji Ltd. Şti.,6005568815,1,27,59,ik@koruturkteknoloji.com.tr,02320508770,www.koruturkteknoloji.com.tr,1,2025-08-11 17:46:00
+11,İnönü İletişim Ltd. Şti.,1661501533,2,6,215,ik@inonuiletisim.com.tr,02243497778,www.inonuiletisim.com.tr,1,2024-01-16 11:55:00
+12,Yaman Mimarlık Ltd. Şti.,8766130834,11,7,44,ik@yamanmimarlik.com.tr,,www.yamanmimarlik.com.tr,1,2024-11-04 16:01:00
+13,Akça Depolama Ltd. Şti.,4030394169,13,2,39,ik@akcadepolama.com.tr,03124777132,www.akcadepolama.com.tr,1,2024-10-01 16:07:00
+14,Durdu Ticaret Ltd. Şti.,1886883905,10,41,306,ik@durduticaret.com.tr,02622860965,www.durduticaret.com.tr,1,2025-02-07 16:11:00
+15,Bilge Metal A.Ş.,1731411291,8,15,70, IK@BILGEMETAL.COM.TR  ,02126377848,www.bilgemetal.com.tr,1,2023-08-29 11:27:00
+16,Fırat Plastik A.Ş.,4312433792,8,35,53,ik@firatplastik.com.tr,,www.firatplastik.com.tr,1,2025-08-28 11:06:00
+17,Öcalan Proje A.Ş.,9835278752,11,19,137,ik@ocalanproje.com.tr,02163884911,www.ocalanproje.com.tr,1,2024-03-02 10:09:00
+18,Yüksel Bilişim A.Ş.,3912139758,1,34,7,ik@yukselbilisim.com.tr,,www.yukselbilisim.com.tr,1,2025-09-12 09:02:00
+19,Alemdar Otomotiv A.Ş.,8421197085,4,13,178,ik@alemdarotomotiv.com.tr,02624137745,www.alemdarotomotiv.com.tr,1,2023-12-13 13:37:00
+20,Alemdar Bilişim A.Ş.,3475355907,1,35,16,ik@alemdarbilisim.com.tr,02124633908,www.alemdarbilisim.com.tr,0,2025-10-06 17:58:00
+21,Güçlü Elektronik A.Ş.,7674670096,7,64,25,ik@gucluelektronik.com.tr,,www.gucluelektronik.com.tr,0,2025-06-28 14:06:00
+22,Bilge Yazılım A.Ş.,8920459347,1,1,30,ik@bilgeyazilim.com.tr,02162984221,,0,2024-02-22 12:34:00
+23,Sezer Dijital A.Ş.,8057890440,1,22,260,ik@sezerdijital.com.tr,03120783102,,1,2025-06-17 14:38:00
+24,Manço Kozmetik A.Ş.,1613662698,12,45,23,ik@mancokozmetik.com.tr,02127079634,www.mancokozmetik.com.tr,1,2025-05-29 13:29:00
+25,Tarhan Bilişim A.Ş.,9936355426,1,34,92,ik@tarhanbilisim.com.tr,03126945988,,1,2023-11-01 16:07:00
+26,Sezgin Lojistik Ltd. Şti.,3167890439,13,69,8769,ik@sezginlojistik.com.tr,02244145476,www.sezginlojistik.com.tr,1,2025-09-30 12:22:00
+27,Hayrioğlu Enerji Ltd. Şti.,7135572746,6,6,211,ik@hayriogluenerji.com.tr,02625224435,www.hayriogluenerji.com.tr,1,2025-05-07 17:13:00
+28,Akçay Tasarım A.Ş.,5736355246,11,34,399,ik@akcaytasarim.com.tr,02168547261,www.akcaytasarim.com.tr,1,2025-09-28 15:47:00
+29,Soylu Havacılık A.Ş.,3904858871,7,35,19,ik@soyluhavacilik.com.tr,02125393036,www.soyluhavacilik.com.tr,1,2024-10-29 11:56:00
+30,Durmuş Dijital A.Ş.,7860942861,1,58,28,ik@durmusdijital.com.tr,02329685717,www.durmusdijital.com.tr,1,2025-09-08 12:49:00
+31,Demir Havacılık A.Ş.,9987721678,7,6,43,ik@demirhavacilik.com.tr,02243336483,,1,2024-02-29 09:30:00
+32,Yaman Bilişim Ltd. Şti.,4349436524,1,45,13,ik@yamanbilisim.com.tr,02124128856,www.yamanbilisim.com.tr,0,2025-07-17 09:10:00
+33,Yılmaz Teknoloji Ltd. Şti.,2762188000,1,34,187,ik@yilmazteknoloji.com.tr,02129123203,www.yilmazteknoloji.com.tr,1,2024-04-11 16:29:00
+34,Kısakürek Oto Yan Sanayi A.Ş.,7215705881,4,51,27,ik@kisakurekotoyansanayi.com.tr,02422885427,www.kisakurekotoyansanayi.com.tr,1,2024-06-11 14:44:00
+35,Çorlu İnşaat A.Ş.,2492427456,5,38,15,ik@corluinsaat.com.tr,03127029162,www.corluinsaat.com.tr,1,2025-09-16 11:33:00
+36,Sezer Metal A.Ş.,3115707321,8,16,6,ik@sezermetal.com.tr,02242439118,www.sezermetal.com.tr,1,2024-02-09 11:43:00
+37,Soylu Tasarım A.Ş.,7565594012,11,34,49,ik@soylutasarim.com.tr,,www.soylutasarim.com.tr,1,2025-08-24 17:50:00
+38,Şener İlaç A.Ş.,4688640795,12,34,151,ik@senerilac.com.tr,,,1,2025-08-11 10:10:00
+39,Seven Yazılım Ltd. Şti.,2505557948,1,42,31,ik@sevenyazilim.com.tr,02421401458,www.sevenyazilim.com.tr,1,2025-02-02 12:24:00
+40,Ülker Savunma Ltd. Şti.,7170556618,7,34,149,ik@ulkersavunma.com.tr,03125678861,www.ulkersavunma.com.tr,1,2024-03-24 14:03:00
+41,Durdu Yapı A.Ş.,8091329866,5,34,20,ik@durduyapi.com.tr,03121379562,www.durduyapi.com.tr,1,2025-07-08 17:52:00
+42,Şama Katılım Bankası A.Ş.,5298755410,3,34,178,ik@samakatilimbankasi.com.tr,02163823510,www.samakatilimbankasi.com.tr,1,2025-11-04 09:07:00
+43,Zorlu Havacılık A.Ş.,9513094564,7,67,166,ik@zorluhavacilik.com.tr,03125103546,www.zorluhavacilik.com.tr,1,2023-08-26 16:30:00
+44,Akça Enerji A.Ş.,4154525206,6,34,135,ik@akcaenerji.com.tr,03128513611,www.akcaenerji.com.tr,1,2024-06-27 14:56:00
+45,Ergül Elektronik A.Ş.,7150080481,7,34,195,ik@ergulelektronik.com.tr,,,1,2024-05-17 12:28:00
+46,Çorlu Mali Müşavirlik A.Ş.,2036602297,9,34,12, IK@CORLUMALIMUSAVIRLIK.COM.TR  ,02126073387,www.corlumalimusavirlik.com.tr,1,2023-10-04 12:40:00
+47,Korutürk Elektronik A.Ş.,8901828355,7,35,47,ik@koruturkelektronik.com.tr,02623432288,www.koruturkelektronik.com.tr,1,2025-06-23 13:16:00
+48,Tarhan Kozmetik A.Ş.,8712418852,12,11,63,ik@tarhankozmetik.com.tr,02246371638,www.tarhankozmetik.com.tr,1,2024-06-02 12:54:00
+49,Zengin Telekom A.Ş.,1158068150,2,6,219,ik@zengintelekom.com.tr,02240776809,www.zengintelekom.com.tr,1,2024-11-29 13:17:00
+50,Yıldırım Otomotiv A.Ş.,2074247004,4,6,37,ik@yildirimotomotiv.com.tr,02123971922,www.yildirimotomotiv.com.tr,1,2023-08-16 11:10:00
+51,Şensoy Network A.Ş.,1774734721,2,55,5,ik@sensoynetwork.com.tr,02329967932,www.sensoynetwork.com.tr,1,2024-09-12 15:25:00
+52,Eraslan Oto Yan Sanayi A.Ş.,1772339091,4,42,20,ik@eraslanotoyansanayi.com.tr,,www.eraslanotoyansanayi.com.tr,1,2025-07-02 09:43:00
+53,Yüksel Lojistik A.Ş.,1531767654,13,26,52,ik@yuksellojistik.com.tr,,www.yuksellojistik.com.tr,1,2025-04-11 09:56:00
+54,Demir Metal A.Ş.,2136606043,8,6,38, IK@DEMIRMETAL.COM.TR  ,02129308489,www.demirmetal.com.tr,1,2024-07-14 11:43:00
+55,Kısakürek Katılım Bankası A.Ş.,1957952900,3,27,83,ik@kisakurekkatilimbankasi.com.tr,,www.kisakurekkatilimbankasi.com.tr,1,2023-08-21 13:20:00
+56,Akgündüz Tasarım A.Ş.,8174036265,11,34,179,ik@akgunduztasarim.com.tr,02165121430,www.akgunduztasarim.com.tr,1,2025-09-20 10:11:00
+57,Yüksel Yazılım Ltd. Şti.,9835803063,1,23,29, IK@YUKSELYAZILIM.COM.TR  ,02422688925,www.yukselyazilim.com.tr,1,2024-09-18 16:36:00
+58,Akça Makine A.Ş.,4572746710,8,34,105,ik@akcamakine.com.tr,02244795790,,1,2025-01-05 13:31:00
+59,Hançer Bilişim A.Ş.,1125427316,1,54,182,ik@hancerbilisim.com.tr,02129495686,www.hancerbilisim.com.tr,1,2025-03-29 09:23:00
+60,Tevetoğlu Makine Ltd. Şti.,2137401771,8,34,5,ik@tevetoglumakine.com.tr,03120239088,,1,2024-08-27 14:22:00
+61,Tarhan Akademi A.Ş.,3226312259,14,34,18,ik@tarhanakademi.com.tr,02122091650,www.tarhanakademi.com.tr,1,2024-07-21 17:43:00
+62,Durdu Yatırım Ltd. Şti.,3142727873,3,4,67,ik@durduyatirim.com.tr,02422639890,www.durduyatirim.com.tr,1,2024-01-17 13:16:00
+63,Tarhan Mağazacılık A.Ş.,9716873377,10,34,44,ik@tarhanmagazacilik.com.tr,02249150933,www.tarhanmagazacilik.com.tr,1,2025-06-19 11:16:00
+64,Durdu Danışmanlık Ltd. Şti.,3970633810,9,6,65,ik@durdudanismanlik.com.tr,,,1,2024-07-07 10:08:00
+65,Akçay Enerji Ltd. Şti.,4534670536,6,26,22,ik@akcayenerji.com.tr,02122310353,www.akcayenerji.com.tr,1,2024-07-22 10:28:00
+66,Hançer Danışmanlık A.Ş.,4401641796,9,34,18,ik@hancerdanismanlik.com.tr,02426944274,www.hancerdanismanlik.com.tr,1,2023-09-16 13:31:00
+67,Korutürk Depolama A.Ş.,6102910970,13,34,19,ik@koruturkdepolama.com.tr,02328848398,,1,2025-08-08 15:57:00
+68,Duran Telekom A.Ş.,4064772282,2,42,429,ik@durantelekom.com.tr,02123638674,,1,2025-03-05 15:32:00
+69,Yılmaz Network Ltd. Şti.,7874974415,2,1,244,ik@yilmaznetwork.com.tr,02244909292,www.yilmaznetwork.com.tr,1,2024-09-17 13:44:00
+70,Yıldırım İletişim A.Ş.,1841222862,2,34,171,ik@yildirimiletisim.com.tr,02626472301,www.yildirimiletisim.com.tr,1,2023-12-16 12:01:00
+71,Şama Danışmanlık A.Ş.,5969697980,9,34,32,ik@samadanismanlik.com.tr,02329845465,www.samadanismanlik.com.tr,1,2024-10-06 12:57:00
+72,Çamurcuoğlu Dijital Ltd. Şti.,8694555365,1,34,12,ik@camurcuogludijital.com.tr,02243375366,www.camurcuogludijital.com.tr,1,2025-09-17 15:26:00
+73,Korutürk Proje A.Ş.,8812193228,11,26,503,ik@koruturkproje.com.tr,02161842412,,1,2023-09-13 11:08:00
+74,Akçay Oto Yan Sanayi Ltd. Şti.,2549172935,4,16,,ik@akcayotoyansanayi.com.tr,02424271304,www.akcayotoyansanayi.com.tr,1,2023-08-30 16:57:00
+75,Demirel Denetim A.Ş.,2092211480,9,41,145,ik@demireldenetim.com.tr,02129790923,www.demireldenetim.com.tr,1,2023-06-16 15:13:00
+76,Ertaş Kozmetik A.Ş.,9844423262,12,42,44,ik@ertaskozmetik.com.tr,02167707930,www.ertaskozmetik.com.tr,1,2025-02-11 16:34:00
+77,Zengin Dijital Ltd. Şti.,7165544676,1,34,40,ik@zengindijital.com.tr,03121234669,www.zengindijital.com.tr,1,2024-03-27 17:01:00
+78,Sakarya Telekom A.Ş.,2916355484,2,6,115,ik@sakaryatelekom.com.tr,,,1,2024-01-03 13:06:00
+79,Yüksel Ticaret A.Ş.,4948919067,10,34,78,ik@yukselticaret.com.tr,03124758905,,1,2025-09-08 17:13:00
+80,Ülker Yapı Ltd. Şti.,5499005384,5,34,65,ik@ulkeryapi.com.tr,02246613982,www.ulkeryapi.com.tr,1,2023-07-03 16:13:00
+81,İnönü Savunma Ltd. Şti.,9914027415,7,35,51,ik@inonusavunma.com.tr,02426966590,www.inonusavunma.com.tr,1,2025-04-29 13:15:00
+82,Akça Yapı Ltd. Şti.,8716155630,5,6,41,ik@akcayapi.com.tr,02129883002,www.akcayapi.com.tr,1,2025-11-04 15:37:00
+83,Aksu İnşaat Ltd. Şti.,2453987980,5,20,133, IK@AKSUINSAAT.COM.TR  ,02620469224,www.aksuinsaat.com.tr,1,2024-09-26 15:41:00
+84,Tevetoğlu Ticaret A.Ş.,6167069370,10,55,75,ik@tevetogluticaret.com.tr,02321137016,www.tevetogluticaret.com.tr,1,2023-12-01 14:10:00
+85,Zorlu Yapı A.Ş.,2304575390,5,35,36,ik@zorluyapi.com.tr,02247500610,www.zorluyapi.com.tr,0,2025-07-09 16:43:00
+86,İhsanoğlu Oto Yan Sanayi A.Ş.,7773022713,4,34,150,ik@ihsanogluotoyansanayi.com.tr,02165201144,www.ihsanogluotoyansanayi.com.tr,1,2025-09-06 09:22:00
+87,Ülker Mimarlık Ltd. Şti.,3134265668,11,15,41,ik@ulkermimarlik.com.tr,02162063565,www.ulkermimarlik.com.tr,1,2024-08-14 17:03:00
+88,Güçlü Makine Ltd. Şti.,6866680815,8,80,173, IK@GUCLUMAKINE.COM.TR  ,02164908330,www.guclumakine.com.tr,1,2025-04-08 17:49:00
+89,Demir Mali Müşavirlik A.Ş.,5122177268,9,34,442,ik@demirmalimusavirlik.com.tr,02427514404,,1,2024-02-24 11:29:00
+90,Erdoğan Yazılım A.Ş.,4564253131,1,34,63,ik@erdoganyazilim.com.tr,02423307948,,1,2024-01-10 16:59:00
+91,Yaman Oto Yan Sanayi A.Ş.,1912548656,4,42,27, IK@YAMANOTOYANSANAYI.COM.TR  ,02627351649,www.yamanotoyansanayi.com.tr,1,2024-11-05 16:45:00
+92,Yılmaz Metal Ltd. Şti.,9669812161,8,59,1628,ik@yilmazmetal.com.tr,02424916801,www.yilmazmetal.com.tr,1,2025-02-28 11:59:00
+93,Mansız Taahhüt A.Ş.,4573352816,5,34,13,ik@mansiztaahhut.com.tr,03128000055,,1,2024-07-14 09:07:00
+94,Fırat Metal A.Ş.,6115992446,8,34,59,ik@firatmetal.com.tr,,www.firatmetal.com.tr,1,2023-11-16 15:59:00
+95,Hançer Teknoloji Ltd. Şti.,4741216589,1,6,67,ik@hancerteknoloji.com.tr,02244643968,,1,2024-05-19 13:59:00
+96,Manço Dijital A.Ş.,8131273930,1,30,99,ik@mancodijital.com.tr,02121199789,,1,2025-08-17 17:13:00
+97,Seven Endüstri Ltd. Şti.,4249646665,8,34,52,ik@sevenendustri.com.tr,02160144985,,1,2025-04-19 15:40:00
+98,Akça Kimya A.Ş.,1252874443,12,45,194,ik@akcakimya.com.tr,02163348727,www.akcakimya.com.tr,1,2023-11-13 17:22:00
+99,Eraslan Katılım Bankası A.Ş.,9435819967,3,34,199,ik@eraslankatilimbankasi.com.tr,02325436197,www.eraslankatilimbankasi.com.tr,1,2024-04-15 17:50:00
+100,Yıldırım Yazılım A.Ş.,9791809626,1,34,30,ik@yildirimyazilim.com.tr,02245347373,www.yildirimyazilim.com.tr,1,2024-05-22 15:31:00
+101,Dumanlı Elektrik Ltd. Şti.,2742792799,6,38,33,ik@dumanlielektrik.com.tr,,,1,2023-11-21 13:17:00
+102,Tevetoğlu Katılım Bankası Ltd. Şti.,6877688522,3,34,,ik@tevetoglukatilimbankasi.com.tr,02249096153,www.tevetoglukatilimbankasi.com.tr,1,2024-11-27 11:57:00
+103,Arslan Proje A.Ş.,2016773869,11,34,401,ik@arslanproje.com.tr,,www.arslanproje.com.tr,1,2024-03-22 17:35:00
+104,Akça Oto Yan Sanayi A.Ş.,5863530747,4,38,5,ik@akcaotoyansanayi.com.tr,02124657865,www.akcaotoyansanayi.com.tr,1,2025-12-25 16:32:00
+105,Manço Network A.Ş.,3504319332,2,34,31,ik@manconetwork.com.tr,02129271622,www.manconetwork.com.tr,1,2024-08-06 17:47:00
+106,Kısakürek Finans A.Ş.,1845503525,3,6,107,ik@kisakurekfinans.com.tr,02167364037,www.kisakurekfinans.com.tr,1,2025-07-04 13:08:00
+107,Şener Tasarım Ltd. Şti.,8992895559,11,41,16,ik@senertasarim.com.tr,03121745646,www.senertasarim.com.tr,1,2025-01-29 09:01:00
+108,Şener Taşımacılık A.Ş.,9172521949,13,34,193,ik@senertasimacilik.com.tr,02124946595,www.senertasimacilik.com.tr,1,2024-04-29 12:14:00
+109,Yılmaz Dijital Ltd. Şti.,7050032960,1,34,-77,ik@yilmazdijital.com.tr,02168941804,www.yilmazdijital.com.tr,1,2024-03-14 09:41:00
+110,Dumanlı Eğitim Ltd. Şti.,6520970566,14,4,263,ik@dumanliegitim.com.tr,02429022916,,1,2025-09-08 16:45:00
+111,Zengin Katılım Bankası A.Ş.,5737335187,3,6,28,ik@zenginkatilimbankasi.com.tr,02321068735,www.zenginkatilimbankasi.com.tr,1,2024-01-14 17:22:00
+112,Demir Güneş Enerjisi Ltd. Şti.,9101667707,6,41,160,ik@demirgunesenerjisi.com.tr,02326122412,www.demirgunesenerjisi.com.tr,1,2024-01-01 14:49:00
+113,Sakarya Depolama A.Ş.,4921718510,13,1,129,ik@sakaryadepolama.com.tr,02241730064,www.sakaryadepolama.com.tr,1,2025-11-03 14:12:00
+114,Bilgin Ticaret A.Ş.,2766738035,10,34,26,ik@bilginticaret.com.tr,,www.bilginticaret.com.tr,1,2025-02-27 15:34:00
+115,Karadeniz İlaç A.Ş.,5413955309,12,7,5,ik@karadenizilac.com.tr,02623231259,www.karadenizilac.com.tr,1,2025-05-17 14:41:00
+116,Hayrioğlu Plastik Ltd. Şti.,8159571465,8,54,14,ik@hayriogluplastik.com.tr,02327264963,www.hayriogluplastik.com.tr,1,2025-09-14 10:11:00
+117,Dumanlı Danışmanlık Ltd. Şti.,9708342647,9,45,32, IK@DUMANLIDANISMANLIK.COM.TR  ,02622829934,,1,2024-03-05 15:10:00
+118,Sezgin Dijital A.Ş.,9502989116,1,26,37,ik@sezgindijital.com.tr,02326273571,www.sezgindijital.com.tr,1,2025-12-06 09:04:00
+119,Erdoğan Güneş Enerjisi A.Ş.,9845937771,6,6,181,ik@erdogangunesenerjisi.com.tr,02322318444,,1,2025-07-16 11:33:00
+120,Akdeniz Taşımacılık Ltd. Şti.,7203418143,13,42,153,ik@akdeniztasimacilik.com.tr,02129029132,www.akdeniztasimacilik.com.tr,1,2024-05-30 14:57:00
+121,  AKÇA MAKINE A.Ş. ,4572746710,8,34,105,ik@akcamakine.com.tr,02244795790,,1,2025-01-05 13:31:00
+122,  SEZGIN DIJITAL A.Ş. ,9502989116,1,26,37,ik@sezgindijital.com.tr,02326273571,www.sezgindijital.com.tr,1,2025-12-06 09:04:00
+123,  SEZER METAL A.Ş. ,3115707321,8,16,6,ik@sezermetal.com.tr,02242439118,www.sezermetal.com.tr,1,2024-02-09 11:43:00
+124,  YILMAZ NETWORK LTD. ŞTI. ,7874974415,2,1,244,ik@yilmaznetwork.com.tr,02244909292,www.yilmaznetwork.com.tr,1,2024-09-17 13:44:00

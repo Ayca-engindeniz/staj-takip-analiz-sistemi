@@ -1,0 +1,30 @@
+VERİ AKTARIM RAPORU
+Aktarım tarihi : 11.12.2026 13:39:32
+Kaynak         : Data/*.csv (Scripts/veri_uret.py ile üretildi)
+Hedef          : .\SQLEXPRESS / StajTakipDB
+
+Temizleme işlemleri:
+  - ogrenciler: 12 öğrencinin adı büyük harfle başlayacak şekilde düzeltildi
+  - ogrenciler: 24 telefon numarası 05XXXXXXXXX biçimine getirildi
+  - firmalar: 4 tekrarlanan firma kaydı silindi (aynı vergi no; firma_id: 121, 122, 123, 124)
+  - firmalar: 8 e-posta adresi küçük harfe çevrildi
+  - firmalar: 1 negatif çalışan sayısı pozitife çevrildi
+  - firmalar: 2 boş çalışan sayısı sektör ortancasıyla dolduruldu
+  - basvurular: 6 tekrarlanan başvuru silindi (aynı öğrenci + aynı ilan)
+
+Aktarılan kayıt sayıları:
+  fakulteler                      4
+  bolumler                       11
+  akademisyenler                 67
+  ogrenciler                    620
+  sehirler                       81
+  sektorler                      14
+  firmalar                      120
+  ilanlar                       350
+  yetkinlikler                   32
+  ilan_yetkinlikleri           1138
+  ogrenci_yetkinlikleri        4151
+  basvurular                   1924
+  stajlar                       471
+  staj_degerlendirmeleri        411
+  TOPLAM                       9394

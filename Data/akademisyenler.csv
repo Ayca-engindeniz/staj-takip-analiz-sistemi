@@ -1,0 +1,68 @@
+﻿akademisyen_id,bolum_id,ad,soyad,unvan,eposta
+1,1,Emrullah,Hayrioğlu,Doç. Dr.,emrullah.hayrioglu@universite.edu.tr
+2,1,Faize,Akça,Arş. Gör.,faize.akca@universite.edu.tr
+3,1,Fügen,Şensoy,Dr. Öğr. Üyesi,fugen.sensoy@universite.edu.tr
+4,1,Diken,Akgündüz,Arş. Gör.,diken.akgunduz@universite.edu.tr
+5,1,Muhammet,Akçay,Arş. Gör.,muhammet.akcay@universite.edu.tr
+6,2,Nazi,Mansız,Öğr. Gör.,nazi.mansiz@universite.edu.tr
+7,2,Ildız,Seven,Dr. Öğr. Üyesi,ildiz.seven@universite.edu.tr
+8,2,Mahter,Durmuş,Dr. Öğr. Üyesi,mahter.durmus@universite.edu.tr
+9,2,Şehza,Öcalan,Öğr. Gör.,sehza.ocalan@universite.edu.tr
+10,2,Efil,İnönü,Öğr. Gör.,efil.inonu@universite.edu.tr
+11,2,Miyesser,Dumanlı,Dr. Öğr. Üyesi,miyesser.dumanli@universite.edu.tr
+12,2,Niyazi,Yılmaz,Doç. Dr.,niyazi.yilmaz@universite.edu.tr
+13,2,Nura,Çorlu,Dr. Öğr. Üyesi,nura.corlu@universite.edu.tr
+14,3,Duruöz,Arslan,Doç. Dr.,duruoz.arslan@universite.edu.tr
+15,3,Delil,Dumanlı,Prof. Dr.,delil.dumanli@universite.edu.tr
+16,3,Ahsen,Alemdar,Prof. Dr.,ahsen.alemdar@universite.edu.tr
+17,3,Vacibe,Soylu,Arş. Gör.,vacibe.soylu@universite.edu.tr
+18,3,Turcein,Hayrioğlu,Dr. Öğr. Üyesi,turcein.hayrioglu@universite.edu.tr
+19,4,Mahir,Gülen,Doç. Dr.,mahir.gulen@universite.edu.tr
+20,4,Onurcan,Ergül,Doç. Dr.,onurcan.ergul@universite.edu.tr
+21,4,Yayak,Sezgin,Arş. Gör.,yayak.sezgin@universite.edu.tr
+22,4,Çağa,Korutürk,Arş. Gör.,caga.koruturk@universite.edu.tr
+23,4,Gelengül,Şener,Öğr. Gör.,gelengul.sener@universite.edu.tr
+24,4,Birgit,Gül,Arş. Gör.,birgit.gul@universite.edu.tr
+25,4,Urhan,Çorlu,Dr. Öğr. Üyesi,urhan.corlu@universite.edu.tr
+26,5,Işin,Duran,Dr. Öğr. Üyesi,isin.duran@universite.edu.tr
+27,5,Sittik,Arslan,Prof. Dr.,sittik.arslan@universite.edu.tr
+28,5,Ağbegim,Manço,Dr. Öğr. Üyesi,agbegim.manco@universite.edu.tr
+29,5,Saygın,Demirel,Doç. Dr.,saygin.demirel@universite.edu.tr
+30,5,Ünsever,Durdu,Prof. Dr.,unsever.durdu@universite.edu.tr
+31,6,Tartış,Yıldırım,Prof. Dr.,tartis.yildirim@universite.edu.tr
+32,6,Özge,Arsoy,Dr. Öğr. Üyesi,ozge.arsoy@universite.edu.tr
+33,6,Yunt,Ertaş,Doç. Dr.,yunt.ertas@universite.edu.tr
+34,6,Şavki,Çorlu,Dr. Öğr. Üyesi,savki.corlu@universite.edu.tr
+35,6,Özsözlü,Akçay,Doç. Dr.,ozsozlu.akcay@universite.edu.tr
+36,6,Miray,Durmuş,Dr. Öğr. Üyesi,miray.durmus@universite.edu.tr
+37,6,Esengün,Bilge,Dr. Öğr. Üyesi,esengun.bilge@universite.edu.tr
+38,7,Elhan,Şafak,Dr. Öğr. Üyesi,elhan.safak@universite.edu.tr
+39,7,Feraye,Sezgin,Öğr. Gör.,feraye.sezgin@universite.edu.tr
+40,7,Nazende,Akgündüz,Arş. Gör.,nazende.akgunduz@universite.edu.tr
+41,7,Efil,Gülen,Arş. Gör.,efil.gulen@universite.edu.tr
+42,7,Gülgen,Eraslan,Doç. Dr.,gulgen.eraslan@universite.edu.tr
+43,8,Şahinbey,Durdu,Öğr. Gör.,sahinbey.durdu@universite.edu.tr
+44,8,Ceyhun,Zorlu,Dr. Öğr. Üyesi,ceyhun.zorlu@universite.edu.tr
+45,8,Gül,Sezgin,Arş. Gör.,gul.sezgin@universite.edu.tr
+46,8,Aliihsan,Durdu,Dr. Öğr. Üyesi,aliihsan.durdu@universite.edu.tr
+47,8,Muhyettin,Öcalan,Öğr. Gör.,muhyettin.ocalan@universite.edu.tr
+48,8,Erkinel,Alemdar,Dr. Öğr. Üyesi,erkinel.alemdar@universite.edu.tr
+49,8,Aytuna,Demirel,Öğr. Gör.,aytuna.demirel@universite.edu.tr
+50,9,Gülev,Akgündüz,Arş. Gör.,gulev.akgunduz@universite.edu.tr
+51,9,Süzer,Sakarya,Dr. Öğr. Üyesi,suzer.sakarya@universite.edu.tr
+52,9,Üçgül,Mansız,Dr. Öğr. Üyesi,ucgul.mansiz@universite.edu.tr
+53,9,Adal,Güçlü,Dr. Öğr. Üyesi,adal.guclu@universite.edu.tr
+54,9,Fenni,Güçlü,Dr. Öğr. Üyesi,fenni.guclu@universite.edu.tr
+55,10,Müfit,Akdeniz,Dr. Öğr. Üyesi,mufit.akdeniz@universite.edu.tr
+56,10,Erbil,Şener,Doç. Dr.,erbil.sener@universite.edu.tr
+57,10,Zubeyde,Ertaş,Arş. Gör.,zubeyde.ertas@universite.edu.tr
+58,10,Tanyu,Güçlü,Dr. Öğr. Üyesi,tanyu.guclu@universite.edu.tr
+59,10,Ümmahan,İhsanoğlu,Dr. Öğr. Üyesi,ummahan.ihsanoglu@universite.edu.tr
+60,10,Hasret,Eraslan,Dr. Öğr. Üyesi,hasret.eraslan@universite.edu.tr
+61,11,Kandef,Gülen,Dr. Öğr. Üyesi,kandef.gulen@universite.edu.tr
+62,11,Süner,Hançer,Dr. Öğr. Üyesi,suner.hancer@universite.edu.tr
+63,11,Hayrünnisa,Sezgin,Doç. Dr.,hayrunnisa.sezgin@universite.edu.tr
+64,11,Sedife,Zorlu,Öğr. Gör.,sedife.zorlu@universite.edu.tr
+65,11,Zeride,Güçlü,Dr. Öğr. Üyesi,zeride.guclu@universite.edu.tr
+66,11,Ülfet,Şafak,Dr. Öğr. Üyesi,ulfet.safak@universite.edu.tr
+67,11,Kutay,Arslan,Arş. Gör.,kutay.arslan@universite.edu.tr

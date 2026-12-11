@@ -1,0 +1,33 @@
+﻿yetkinlik_id,yetkinlik_adi,kategori
+1,Python,Teknik
+2,Java,Teknik
+3,C#,Teknik
+4,SQL,Teknik
+5,JavaScript,Teknik
+6,Web Geliştirme,Teknik
+7,Veri Analizi,Teknik
+8,Makine Öğrenmesi,Teknik
+9,Gömülü Sistemler,Teknik
+10,PLC Programlama,Teknik
+11,Devre Tasarımı,Teknik
+12,MATLAB,Teknik
+13,AutoCAD,Teknik
+14,SolidWorks,Teknik
+15,Revit,Teknik
+16,SAP2000,Teknik
+17,3D Modelleme,Teknik
+18,Photoshop,Teknik
+19,Excel,Teknik
+20,Power BI,Teknik
+21,Muhasebe,Teknik
+22,Finansal Analiz,Teknik
+23,Laboratuvar Teknikleri,Teknik
+24,Kalite Yönetimi,Teknik
+25,Üretim Planlama,Teknik
+26,Proje Yönetimi,Kişisel
+27,İngilizce,Yabancı dil
+28,Almanca,Yabancı dil
+29,Takım Çalışması,Kişisel
+30,İletişim,Kişisel
+31,Problem Çözme,Kişisel
+32,Sunum Becerisi,Kişisel
