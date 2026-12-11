@@ -1,36 +1,148 @@
 {% extends "base.html" %}
+{% block baslik %}Dashboard · Staj Takip{% endblock %}
 
 {% block icerik %}
-<div class="mb-4">
-    <h1 class="h3 mb-1">Staj Takip ve Analiz Sistemi</h1>
-    <p class="text-muted mb-0">
-        Üniversitenin staj sürecini (firma, ilan, başvuru, staj, değerlendirme) tek yerden yönetin ve analiz edin.
-    </p>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+    <div>
+        <h1 class="h3 mb-1">Staj Takip ve Analiz Paneli</h1>
+        <p class="text-muted mb-0 small">
+            Bütün sayılar ve grafikler <strong>{{ veritabani }}</strong> veritabanından canlı hesaplanır.
+        </p>
+    </div>
+    <!-- FİLTRELER: grafiklerin üstünde tek satır -->
+    <form method="get" class="d-flex flex-wrap gap-2 align-items-end">
+        <div>
+            <label class="form-label small mb-1">Yıl</label>
+            <select name="yil" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">Tüm yıllar</option>
+                {% for y in secenekler.yillar %}<option value="{{ y }}" {% if f.yil == y %}selected{% endif %}>{{ y }}</option>{% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="form-label small mb-1">Bölüm</label>
+            <select name="bolum_id" class="form-select form-select-sm" onchange="this.form.submit()">
+                <option value="">Tüm bölümler</option>
+                {% for b in secenekler.bolumler %}<option value="{{ b.bolum_id }}" {% if f.bolum_id == b.bolum_id %}selected{% endif %}>{{ b.bolum_adi }}</option>{% endfor %}
+            </select>
+        </div>
+        {% if f.yil or f.bolum_id %}<a href="{{ url_for('anasayfa') }}" class="btn btn-sm btn-outline-secondary">Filtreyi kaldır</a>{% endif %}
+    </form>
 </div>
 
-<div class="alert alert-success d-flex align-items-center gap-2">
-    <i class="bi bi-database-check fs-5"></i>
-    <div>Veritabanı bağlantısı başarılı: <strong>{{ sunucu }} / {{ veritabani }}</strong></div>
-</div>
-
-<!-- Veritabanından gelen kayıt sayıları -->
-<div class="row g-3">
-    {% set kartlar = [
-        ("Öğrenci", sayilar.ogrenci, "bi-mortarboard"),
-        ("Firma", sayilar.firma, "bi-building"),
-        ("İlan", sayilar.ilan, "bi-megaphone"),
-        ("Başvuru", sayilar.basvuru, "bi-send"),
-        ("Staj", sayilar.staj, "bi-briefcase"),
-    ] %}
-    {% for ad, sayi, ikon in kartlar %}
-    <div class="col-6 col-md-4 col-lg">
+<!-- KPI KARTLARI -->
+<div class="row g-3 mb-4">
+    {% for k in kpiler %}
+    <div class="col-6 col-md-3">
         <div class="card kpi-kart h-100">
-            <div class="card-body">
-                <div class="text-muted small"><i class="bi {{ ikon }}"></i> {{ ad }}</div>
-                <div class="fs-3 fw-semibold">{{ "{:,}".format(sayi).replace(",", ".") }}</div>
+            <div class="card-body py-3">
+                <div class="text-muted small d-flex justify-content-between">
+                    <span><i class="bi {{ k.ikon }}"></i> {{ k.ad }}</span>
+                    {% if k.filtreli and (f.yil or f.bolum_id) %}<i class="bi bi-funnel-fill text-primary" title="Filtreye göre"></i>{% endif %}
+                </div>
+                <div class="fs-3 fw-semibold">{{ "{:,}".format(k.deger).replace(",", ".") if k.deger is number else k.deger }}</div>
+                {% if k.not %}<div class="text-muted" style="font-size: .75rem">{{ k.not }}</div>{% endif %}
             </div>
         </div>
     </div>
     {% endfor %}
 </div>
+
+<!-- GRAFİKLER -->
+{% set kutular = [
+    ("aylik", "Aylara göre başvuru sayısı", "Başvuruların zaman içindeki değişimi", "col-12"),
+    ("bolum", "Bölümlere göre staj bulma oranı (%)", "Başvuru yapan öğrencilerden en az bir kabul alanların oranı · bölüm filtresinden bağımsız", "col-lg-6"),
+    ("sektor", "Sektörlere göre kabul oranı (%)", "Sonuçlanan başvurulardan (kabul + red) kabul edilenlerin oranı", "col-lg-6"),
+    ("durum", "Başvuruların durumlara göre dağılımı", "Seçilen dönemdeki bütün başvurular", "col-lg-6"),
+    ("gno", "GNO dilimine göre kabul oranı (%)", "GNO yükseldikçe kabul edilme şansı artıyor mu?", "col-lg-6"),
+    ("yetkinlik", "Yetkinlik arz-talep karşılaştırması", "En çok istenen 8 yetkinlik · filtreden bağımsız", "col-lg-6"),
+    ("puan", "Firma puanı dağılımı", "Değerlendirilen stajların firma puanları (histogram)", "col-lg-6"),
+] %}
+<div class="row g-3">
+    {% for kod, baslik, aciklama, sutun in kutular %}
+    <div class="{{ sutun }}">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h6 mb-0">{{ baslik }}</h2>
+                <p class="text-muted small mb-2">{{ aciklama }}</p>
+                <div style="position: relative; height: {{ '260px' if kod == 'aylik' else '300px' }};">
+                    <canvas id="grafik-{{ kod }}" aria-label="{{ baslik }}" role="img"></canvas>
+                </div>
+                <details class="mt-2 small">
+                    <summary class="text-muted">Tablo olarak gör</summary>
+                    <div id="tablo-{{ kod }}" class="table-responsive mt-2"></div>
+                </details>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block betik %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+// Python'dan gelen grafik verileri (SQL sonuçları)
+const VERI = {{ grafikler|tojson }};
+
+// Renkler: tek serilerde tek renk; iki seri karşılaştırmasında sabit sırayla ikinci renk.
+const RENK = { seri1: "#257de0", seri2: "#f47230", yazi: "#666666", izgara: "#ececec" };
+// Durum renkleri sabittir ve her zaman eksende yazan etiketle birlikte kullanılır
+const DURUM_RENK = { "Kabul": "#0aac23", "Beklemede": "#fbb315", "Red": "#dc3c3d", "Geri çekildi": "#9c9c9c" };
+
+Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+Chart.defaults.color = RENK.yazi;
+
+function eksen(baslik) {
+    return { grid: { color: RENK.izgara }, border: { display: false },
+             title: { display: !!baslik, text: baslik }, beginAtZero: true };
+}
+
+function ciz(kod, tip, yatay = false, renkler = null, birim = "") {
+    const v = VERI[kod];
+    const ikiSeri = v.seriler.length > 1;
+    const datasets = v.seriler.map((s, i) => ({
+        label: s.ad, data: s.veri,
+        backgroundColor: renkler ? v.etiketler.map(e => renkler[e]) : (i === 0 ? RENK.seri1 : RENK.seri2),
+        borderColor: i === 0 ? RENK.seri1 : RENK.seri2,
+        borderWidth: tip === "line" ? 2 : 0,
+        borderRadius: 4, borderSkipped: "start", maxBarThickness: 28,
+        pointRadius: 3, pointHoverRadius: 5, tension: 0.25, fill: false,
+    }));
+    new Chart(document.getElementById("grafik-" + kod), {
+        type: tip,
+        data: { labels: v.etiketler, datasets },
+        options: {
+            responsive: true, maintainAspectRatio: false, indexAxis: yatay ? "y" : "x",
+            interaction: { mode: "index", intersect: false },
+            plugins: {
+                legend: { display: ikiSeri, position: "top", align: "start" },
+                tooltip: { callbacks: { label: c => ` ${c.dataset.label}: ${c.formattedValue}${birim}` } },
+            },
+            scales: yatay
+                ? { x: eksen(birim === "%" ? "%" : ""), y: { grid: { display: false }, border: { display: false }, ticks: { autoSkip: false } } }
+                : { y: eksen(birim === "%" ? "%" : ""), x: { grid: { display: false }, border: { display: false } } },
+        },
+    });
+    tabloYaz(kod);
+}
+
+// Erişilebilirlik: her grafiğin verisini tablo olarak da göster
+function tabloYaz(kod) {
+    const v = VERI[kod];
+    let html = '<table class="table table-sm mb-0"><thead><tr><th></th>' +
+        v.seriler.map(s => `<th class="text-end">${s.ad}</th>`).join("") + "</tr></thead><tbody>";
+    v.etiketler.forEach((e, i) => {
+        html += `<tr><td>${e}</td>` + v.seriler.map(s => `<td class="text-end">${s.veri[i] ?? "—"}</td>`).join("") + "</tr>";
+    });
+    document.getElementById("tablo-" + kod).innerHTML = html + "</tbody></table>";
+}
+
+ciz("aylik", "line");
+ciz("bolum", "bar", true, null, "%");
+ciz("sektor", "bar", true, null, "%");
+ciz("durum", "bar", false, DURUM_RENK);
+ciz("gno", "bar", false, null, "%");
+ciz("yetkinlik", "bar", true);
+ciz("puan", "bar");
+</script>
 {% endblock %}

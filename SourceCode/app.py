@@ -15,10 +15,10 @@ Flask nasıl çalışır?
 
 import os
 
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 import db
-from sayfalar import basvurular, firmalar, ilanlar, ogrenciler, stajlar
+from sayfalar import basvurular, dashboard, firmalar, ilanlar, ogrenciler, sorgular, stajlar
 
 app = Flask(__name__)
 # Flash mesajları (ör. "Kayıt eklendi") için gerekli gizli anahtar
@@ -30,11 +30,12 @@ app.register_blueprint(firmalar.bp)
 app.register_blueprint(ilanlar.bp)
 app.register_blueprint(basvurular.bp)
 app.register_blueprint(stajlar.bp)
+app.register_blueprint(sorgular.bp)
 
 # Üst menüde görünecek sayfalar: (fonksiyon adı, başlık, ikon)
 # Henüz yazılmamış sayfalar menüde otomatik olarak gizlenir.
 MENU = [
-    ("anasayfa", "Ana Sayfa", "bi-house"),
+    ("anasayfa", "Dashboard", "bi-speedometer2"),
     ("ogrenciler.liste", "Öğrenciler", "bi-mortarboard"),
     ("firmalar.liste", "Firmalar", "bi-building"),
     ("ilanlar.liste", "İlanlar", "bi-megaphone"),
@@ -52,15 +53,9 @@ def menuyu_sablonlara_gonder():
 
 @app.route("/")
 def anasayfa():
-    sayilar = db.sorgula("""
-        SELECT (SELECT COUNT(*) FROM ogrenciler) AS ogrenci,
-               (SELECT COUNT(*) FROM firmalar)   AS firma,
-               (SELECT COUNT(*) FROM ilanlar)    AS ilan,
-               (SELECT COUNT(*) FROM basvurular) AS basvuru,
-               (SELECT COUNT(*) FROM stajlar)    AS staj
-    """)[0]
-    return render_template("anasayfa.html", sayilar=sayilar,
-                           sunucu=db.SUNUCU, veritabani=db.VERITABANI)
+    """Ana sayfa = Dashboard (KPI kartları ve grafikler). Veri sayfalar/dashboard.py'den gelir."""
+    return render_template("anasayfa.html", veritabani=db.VERITABANI,
+                           **dashboard.dashboard_verisi(request.args))
 
 
 @app.errorhandler(Exception)

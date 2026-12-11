@@ -12,3 +12,10 @@ body {
 .table thead th {
     white-space: nowrap;
 }
+
+/* SQL Sorgu Paneli: kod kutusu */
+pre code {
+    display: block;
+    padding: 1rem;
+    font-size: .85rem;
+}

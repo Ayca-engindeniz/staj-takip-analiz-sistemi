@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block baslik %}{{ s.kod }} · SQL Sorguları{% endblock %}
+
+{% block icerik %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+
+<nav class="mb-2 small d-flex justify-content-between">
+    <span><a href="{{ url_for('sorgular.liste') }}">SQL Sorguları</a> / {{ grup_adi }} / {{ s.kod }}</span>
+    <span>
+        {% if onceki %}<a href="{{ url_for('sorgular.detay', kod=onceki) }}">&laquo; {{ onceki }}</a>{% endif %}
+        {% if onceki and sonraki %} &middot; {% endif %}
+        {% if sonraki %}<a href="{{ url_for('sorgular.detay', kod=sonraki) }}">{{ sonraki }} &raquo;</a>{% endif %}
+    </span>
+</nav>
+
+<h1 class="h4 mb-3"><span class="badge text-bg-primary align-middle">{{ s.kod }}</span> {{ s.ad }}</h1>
+
+<div class="card mb-3">
+    <ul class="list-group list-group-flush small">
+        {% for anahtar in ["Amaç", "Problem", "Teknik", "Mantık", "Not"] if s.bilgi.get(anahtar) %}
+        <li class="list-group-item d-flex gap-3">
+            <span class="text-muted" style="min-width: 80px">{{ "SQL tekniği" if anahtar == "Teknik" else anahtar }}</span>
+            <span>{{ s.bilgi[anahtar] }}</span>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>SQL kodu</span>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="navigator.clipboard.writeText(document.getElementById('kod').innerText); this.innerText='Kopyalandı';">
+            <i class="bi bi-clipboard"></i> Kopyala
+        </button>
+    </div>
+    <pre class="mb-0"><code id="kod" class="language-sql">{{ s.sql }}</code></pre>
+</div>
+
+{% if s.calistirilabilir %}
+<form method="get" class="card card-body mb-3">
+    <input type="hidden" name="calistir" value="1">
+    <div class="d-flex flex-wrap gap-3 align-items-end">
+        {% for p in s.parametreler %}
+        <div>
+            <label class="form-label small mb-1">@{{ p.ad }} <span class="text-muted">({{ p.tur }})</span></label>
+            <input name="{{ p.ad }}" class="form-control form-control-sm" value="{{ girilen[p.ad] }}" style="width: 140px">
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary"><i class="bi bi-play-fill"></i> Çalıştır</button>
+        {% if s.grup == "V" %}<span class="small text-muted">View'ın ilk {{ en_fazla }} satırı getirilir.</span>{% endif %}
+    </div>
+</form>
+{% else %}
+<div class="alert alert-secondary small">
+    <i class="bi bi-info-circle"></i> Bu bir veri değiştirme (INSERT/UPDATE/DELETE) örneğidir; panelden çalıştırılmaz.
+    Aynı işlemler uygulamanın yönetim ekranlarında yapılır.
+</div>
+{% endif %}
+
+{% if hata %}<div class="alert alert-danger"><i class="bi bi-exclamation-triangle"></i> {{ hata }}</div>{% endif %}
+
+{% if sonuc %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between">
+        <span><i class="bi bi-table"></i> Sonuç</span>
+        <span class="small text-muted"><strong class="text-body">{{ sonuc.sayi }}</strong> kayıt &middot; {{ "%.0f"|format(sonuc.sure_ms) }} ms</span>
+    </div>
+    {% if sonuc.satirlar %}
+    <div class="table-responsive" style="max-height: 520px;">
+        <table class="table table-sm table-striped table-hover mb-0 small">
+            <thead class="table-light" style="position: sticky; top: 0;">
+                <tr><th class="text-muted">#</th>{% for c in sonuc.sutunlar %}<th>{{ c }}</th>{% endfor %}</tr>
+            </thead>
+            <tbody>
+            {% for satir in sonuc.satirlar %}
+                <tr>
+                    <td class="text-muted">{{ loop.index }}</td>
+                    {% for c in sonuc.sutunlar %}
+                    {% set d = satir[c] %}
+                    <td class="{{ 'text-end' if d is number else '' }}">
+                        {% if d is none %}<span class="text-muted">NULL</span>
+                        {% elif d.strftime is defined %}{{ d.strftime('%d.%m.%Y %H:%M') if d.hour is defined and (d.hour or d.minute) else d.strftime('%d.%m.%Y') }}
+                        {% else %}{{ d }}{% endif %}
+                    </td>
+                    {% endfor %}
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% if sonuc.sayi > en_fazla %}<div class="card-footer small text-muted">İlk {{ en_fazla }} satır gösteriliyor.</div>{% endif %}
+    {% else %}
+    <div class="card-body text-muted small">Sorgu çalıştı ancak hiç kayıt döndürmedi (boş sonuç).</div>
+    {% endif %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block betik %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script>if (window.hljs) { hljs.highlightAll(); }</script>
+{% endblock %}
