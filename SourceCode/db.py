@@ -109,6 +109,7 @@ HATA_MESAJLARI = {
     "CK_ilanlar_baslangic": "Staj başlangıcı, son başvuru tarihinden sonra olmalı.",
     "CK_ilanlar_bitis": "Staj bitiş tarihi, başlangıç tarihinden sonra olmalı.",
     "CK_ilanlar_staj_turu": "Staj türü geçersiz.",
+    "CK_ilanlar_durum": "İlan durumu açık veya kapalı olmalı.",
     "CK_basvurular_sonuc_tarihi": "Sonuç tarihi, başvuru tarihinden önce olamaz.",
     "CK_stajlar_tarih": "Staj bitiş tarihi, başlangıç tarihinden sonra olmalı.",
     "CK_stajlar_is_gunu": "Staj en az 20 iş günü olmalı.",

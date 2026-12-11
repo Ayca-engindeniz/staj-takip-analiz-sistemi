@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block baslik %}{{ "Yeni ilan" if yeni else "İlan düzenle" }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small">
+    <a href="{{ url_for('ilanlar.liste') }}">İlanlar</a> / {{ "Yeni ilan" if yeni else v.baslik }}
+</nav>
+<h1 class="h3 mb-3">{{ "Yeni staj ilanı" if yeni else "İlanı düzenle" }}</h1>
+
+{# Tarih sırası kuralları (son başvuru >= yayın, başlangıç > son başvuru, bitiş > başlangıç)
+   veritabanındaki CHECK kısıtlarıyla denetlenir; ihlal edilirse açıklayıcı mesaj gösterilir. #}
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Firma *</label>
+            <select name="firma_id" class="form-select">
+                <option value="">Seçin...</option>
+                {% for fi in firmalar %}
+                <option value="{{ fi.firma_id }}" {% if v.firma_id == fi.firma_id %}selected{% endif %}>{{ fi.firma_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6">
+            <label class="form-label">İlan başlığı *</label>
+            <input name="baslik" class="form-control" value="{{ v.baslik or '' }}" placeholder="örn. Yazılım Geliştirme Stajyeri">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Staj türü *</label>
+            <select name="staj_turu" class="form-select">
+                <option value="">Seçin...</option>
+                {% for t in staj_turleri %}<option value="{{ t }}" {% if v.staj_turu == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Kontenjan *</label>
+            <input name="kontenjan" class="form-control" value="{{ v.kontenjan if v.kontenjan is not none else '' }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Durum</label>
+            <select name="durum" class="form-select">
+                {% for d in ["açık", "kapalı"] %}<option value="{{ d }}" {% if v.durum == d %}selected{% endif %}>{{ d }}</option>{% endfor %}
+            </select>
+        </div>
+        <div class="col-md-5 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" name="ucretli_mi" value="1" id="ucretli" {% if v.ucretli_mi %}checked{% endif %}>
+                <label class="form-check-label" for="ucretli">Ücretli staj</label>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Yayın tarihi</label>
+            <input type="date" name="yayin_tarihi" class="form-control" value="{{ v.yayin_tarihi or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Son başvuru tarihi *</label>
+            <input type="date" name="son_basvuru_tarihi" class="form-control" value="{{ v.son_basvuru_tarihi or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Staj başlangıcı *</label>
+            <input type="date" name="baslangic_tarihi" class="form-control" value="{{ v.baslangic_tarihi or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Staj bitişi *</label>
+            <input type="date" name="bitis_tarihi" class="form-control" value="{{ v.bitis_tarihi or '' }}">
+        </div>
+        <div class="col-12">
+            <label class="form-label">Açıklama</label>
+            <textarea name="aciklama" class="form-control" rows="3" maxlength="1000">{{ v.aciklama or '' }}</textarea>
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+        <a href="{{ url_for('ilanlar.detay', ilan_id=v.ilan_id) if not yeni else url_for('ilanlar.liste') }}" class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+    <p class="text-muted small mt-3 mb-0">* işaretli alanlar zorunludur. Yayın tarihi boş bırakılırsa bugünün tarihi kullanılır.</p>
+</form>
+{% endblock %}

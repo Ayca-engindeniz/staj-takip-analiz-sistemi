@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block baslik %}{{ "Yeni firma" if yeni else "Firma düzenle" }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small">
+    <a href="{{ url_for('firmalar.liste') }}">Firmalar</a> / {{ "Yeni firma" if yeni else v.firma_adi }}
+</nav>
+<h1 class="h3 mb-3">{{ "Yeni firma" if yeni else "Firma bilgilerini düzenle" }}</h1>
+
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label class="form-label">Firma adı *</label>
+            <input name="firma_adi" class="form-control" value="{{ v.firma_adi or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Vergi no *</label>
+            <input name="vergi_no" class="form-control" maxlength="10" value="{{ v.vergi_no or '' }}" placeholder="10 rakam">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Çalışan sayısı *</label>
+            <input name="calisan_sayisi" class="form-control" value="{{ v.calisan_sayisi if v.calisan_sayisi is not none else '' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Sektör *</label>
+            <select name="sektor_id" class="form-select">
+                <option value="">Seçin...</option>
+                {% for s in sektorler %}
+                <option value="{{ s.sektor_id }}" {% if v.sektor_id == s.sektor_id %}selected{% endif %}>{{ s.sektor_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Şehir *</label>
+            <select name="sehir_id" class="form-select">
+                <option value="">Seçin...</option>
+                {% for s in sehirler %}
+                <option value="{{ s.sehir_id }}" {% if v.sehir_id == s.sehir_id %}selected{% endif %}>{{ s.sehir_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" name="aktif_mi" value="1" id="aktif" {% if v.aktif_mi %}checked{% endif %}>
+                <label class="form-check-label" for="aktif">Firma aktif (staj veriyor)</label>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">E-posta *</label>
+            <input name="eposta" class="form-control" value="{{ v.eposta or '' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Telefon</label>
+            <input name="telefon" class="form-control" maxlength="15" value="{{ v.telefon or '' }}">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">Web sitesi</label>
+            <input name="web_sitesi" class="form-control" value="{{ v.web_sitesi or '' }}">
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+        <a href="{{ url_for('firmalar.detay', firma_id=v.firma_id) if not yeni else url_for('firmalar.liste') }}" class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+    <p class="text-muted small mt-3 mb-0">* işaretli alanlar zorunludur.</p>
+</form>
+{% endblock %}

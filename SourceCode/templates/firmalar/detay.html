@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block baslik %}{{ fi.firma_adi }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small"><a href="{{ url_for('firmalar.liste') }}">Firmalar</a> / {{ fi.firma_adi }}</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">{{ fi.firma_adi }}
+            {% if not fi.aktif_mi %}<span class="badge text-bg-secondary fs-6 align-middle">pasif</span>{% endif %}</h1>
+        <div class="text-muted">{{ fi.sektor_adi }} &middot; {{ fi.sehir_adi }} ({{ fi.bolge }})</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('ilanlar.yeni', firma_id=fi.firma_id) }}" class="btn btn-outline-success"><i class="bi bi-megaphone"></i> İlan ekle</a>
+        <a href="{{ url_for('firmalar.duzenle', firma_id=fi.firma_id) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Düzenle</a>
+        <form method="post" action="{{ url_for('firmalar.sil', firma_id=fi.firma_id) }}" onsubmit="return confirm('Bu firma silinsin mi?');">
+            <button class="btn btn-outline-danger"><i class="bi bi-trash"></i> Sil</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    {% for ad, deger in [("Stajyer sayısı", ist.stajyer_sayisi),
+                         ("Ortalama firma puanı", ist.ortalama_firma_puani if ist.ortalama_firma_puani is not none else "—"),
+                         ("Öğrenci memnuniyeti", (ist.ortalama_memnuniyet ~ " / 5") if ist.ortalama_memnuniyet is not none else "—"),
+                         ("Farklı bölümden stajyer", ist.farkli_bolum)] %}
+    <div class="col-6 col-md-3">
+        <div class="card kpi-kart h-100"><div class="card-body">
+            <div class="text-muted small">{{ ad }}</div>
+            <div class="fs-4 fw-semibold">{{ deger }}</div>
+        </div></div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Firma bilgileri</div>
+    <div class="card-body row small">
+        <div class="col-md-3"><span class="text-muted">Vergi no:</span> {{ fi.vergi_no }}</div>
+        <div class="col-md-3"><span class="text-muted">Çalışan:</span> {{ fi.calisan_sayisi }}</div>
+        <div class="col-md-3"><span class="text-muted">E-posta:</span> {{ fi.eposta }}</div>
+        <div class="col-md-3"><span class="text-muted">Telefon:</span> {{ fi.telefon or '—' }}</div>
+        <div class="col-md-3 mt-2"><span class="text-muted">Web:</span> {{ fi.web_sitesi or '—' }}</div>
+        <div class="col-md-3 mt-2"><span class="text-muted">Kayıt tarihi:</span> {{ fi.kayit_tarihi.strftime('%d.%m.%Y') }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">İlanlar ({{ ilanlar|length }})</div>
+    {% if ilanlar %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0 align-middle">
+            <thead class="table-light"><tr><th>İlan</th><th>Tür</th><th>Kontenjan</th><th>Yayın</th><th>Son başvuru</th><th>Başvuru</th><th>Kabul</th><th>Durum</th></tr></thead>
+            <tbody>
+            {% for i in ilanlar %}
+                <tr>
+                    <td><a href="{{ url_for('ilanlar.detay', ilan_id=i.ilan_id) }}">{{ i.baslik }}</a></td>
+                    <td>{{ i.staj_turu }}</td><td>{{ i.kontenjan }}</td>
+                    <td>{{ i.yayin_tarihi.strftime('%d.%m.%Y') }}</td><td>{{ i.son_basvuru_tarihi.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ i.basvuru_sayisi }}</td><td>{{ i.kabul_sayisi or 0 }}</td>
+                    <td><span class="badge text-bg-{{ 'success' if i.durum == 'açık' else 'secondary' }}">{{ i.durum }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="card-body text-muted small">Bu firmanın ilanı yok.</div>{% endif %}
+</div>
+{% endblock %}

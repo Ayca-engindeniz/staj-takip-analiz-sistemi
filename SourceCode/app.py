@@ -18,7 +18,7 @@ import os
 from flask import Flask, render_template
 
 import db
-from sayfalar import ogrenciler
+from sayfalar import firmalar, ilanlar, ogrenciler
 
 app = Flask(__name__)
 # Flash mesajları (ör. "Kayıt eklendi") için gerekli gizli anahtar
@@ -26,6 +26,8 @@ app.secret_key = os.getenv("FLASK_GIZLI_ANAHTAR", "gelistirme-icin-gizli-anahtar
 
 # Sayfa gruplarını (Blueprint) uygulamaya ekle
 app.register_blueprint(ogrenciler.bp)
+app.register_blueprint(firmalar.bp)
+app.register_blueprint(ilanlar.bp)
 
 # Üst menüde görünecek sayfalar: (fonksiyon adı, başlık, ikon)
 # Henüz yazılmamış sayfalar menüde otomatik olarak gizlenir.

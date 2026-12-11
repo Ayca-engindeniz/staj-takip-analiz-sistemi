@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block baslik %}{{ i.baslik }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small"><a href="{{ url_for('ilanlar.liste') }}">İlanlar</a> / {{ i.baslik }}</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">{{ i.baslik }}
+            <span class="badge text-bg-{{ 'success' if i.durum == 'açık' else 'secondary' }} fs-6 align-middle">{{ i.durum }}</span>
+        </h1>
+        <div class="text-muted">
+            <a href="{{ url_for('firmalar.detay', firma_id=i.firma_id) }}">{{ i.firma_adi }}</a>
+            &middot; {{ i.sektor_adi }} &middot; {{ i.sehir_adi }}
+        </div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('ilanlar.duzenle', ilan_id=i.ilan_id) }}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Düzenle</a>
+        <form method="post" action="{{ url_for('ilanlar.sil', ilan_id=i.ilan_id) }}" onsubmit="return confirm('Bu ilan silinsin mi?');">
+            <button class="btn btn-outline-danger"><i class="bi bi-trash"></i> Sil</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-5">
+        <div class="card h-100">
+            <div class="card-header">İlan bilgileri</div>
+            <ul class="list-group list-group-flush small">
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Staj türü</span>{{ i.staj_turu }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Kontenjan</span>{{ i.kontenjan }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Ücret</span>{{ "Ücretli" if i.ucretli_mi else "Ücretsiz" }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Yayın tarihi</span>{{ i.yayin_tarihi.strftime('%d.%m.%Y') }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Son başvuru</span>{{ i.son_basvuru_tarihi.strftime('%d.%m.%Y') }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Staj tarihleri</span>{{ i.baslangic_tarihi.strftime('%d.%m.%Y') }} – {{ i.bitis_tarihi.strftime('%d.%m.%Y') }}</li>
+            </ul>
+            {% if i.aciklama %}<div class="card-body small border-top">{{ i.aciklama }}</div>{% endif %}
+        </div>
+    </div>
+
+    <!-- ÇOKA ÇOK İLİŞKİ: ilan <-> yetkinlik -->
+    <div class="col-md-7">
+        <div class="card h-100">
+            <div class="card-header">İstenen yetkinlikler</div>
+            <div class="card-body">
+                {% if yetkinlikler %}
+                <table class="table table-sm align-middle">
+                    <thead><tr><th>Yetkinlik</th><th>En az seviye</th><th>Şart mı?</th><th></th></tr></thead>
+                    <tbody>
+                    {% for y in yetkinlikler %}
+                        <tr>
+                            <td>{{ y.yetkinlik_adi }} <span class="text-muted small">({{ y.kategori }})</span></td>
+                            <td>{{ y.min_seviye }}/5</td>
+                            <td>{% if y.zorunlu_mu %}<span class="badge text-bg-danger">zorunlu</span>{% else %}<span class="badge text-bg-light border">tercih sebebi</span>{% endif %}</td>
+                            <td class="text-end">
+                                <form method="post" action="{{ url_for('ilanlar.yetkinlik_sil', ilan_id=i.ilan_id, yetkinlik_id=y.yetkinlik_id) }}">
+                                    <button class="btn btn-sm btn-link text-danger p-0" title="Çıkar"><i class="bi bi-x-circle"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted small">Bu ilan için henüz yetkinlik eklenmemiş.</p>
+                {% endif %}
+
+                <form method="post" action="{{ url_for('ilanlar.yetkinlik_ekle', ilan_id=i.ilan_id) }}" class="row g-2 align-items-end">
+                    <div class="col-5">
+                        <label class="form-label small mb-1">Yetkinlik ekle</label>
+                        <select name="yetkinlik_id" class="form-select form-select-sm">
+                            <option value="">Seçin...</option>
+                            {% for y in eklenebilir %}<option value="{{ y.yetkinlik_id }}">{{ y.yetkinlik_adi }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-3">
+                        <label class="form-label small mb-1">En az seviye</label>
+                        <select name="min_seviye" class="form-select form-select-sm">
+                            {% for s in range(1, 6) %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-2">
+                        <div class="form-check mb-1">
+                            <input class="form-check-input" type="checkbox" name="zorunlu_mu" value="1" id="zorunlu" checked>
+                            <label class="form-check-label small" for="zorunlu">Zorunlu</label>
+                        </div>
+                    </div>
+                    <div class="col-2"><button class="btn btn-sm btn-outline-success w-100"><i class="bi bi-plus"></i> Ekle</button></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Başvurular ({{ basvurular|length }} / kontenjan {{ i.kontenjan }})</div>
+    {% if basvurular %}
+    <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0 align-middle">
+            <thead class="table-light"><tr><th>Tarih</th><th>Öğrenci</th><th>Bölüm</th><th>Sınıf</th><th>GNO</th><th>Durum</th></tr></thead>
+            <tbody>
+            {% for b in basvurular %}
+                {% set renk = {"kabul": "success", "red": "danger", "beklemede": "warning", "geri çekildi": "secondary"}[b.basvuru_durumu] %}
+                <tr>
+                    <td>{{ b.basvuru_tarihi.strftime('%d.%m.%Y') }}</td>
+                    <td><a href="{{ url_for('ogrenciler.detay', ogrenci_id=b.ogrenci_id) }}">{{ b.ogrenci_adi }}</a></td>
+                    <td>{{ b.bolum_adi }}</td><td>{{ b.sinif }}</td><td>{{ b.gno if b.gno is not none else '—' }}</td>
+                    <td><span class="badge text-bg-{{ renk }}">{{ b.basvuru_durumu }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="card-body text-muted small">Bu ilana henüz başvuru yapılmamış.</div>{% endif %}
+</div>
+
+<div class="card border-success">
+    <div class="card-header bg-success-subtle">
+        <i class="bi bi-person-check"></i> Bu ilana uygun öğrenciler (henüz başvurmamış, ilk 15)
+    </div>
+    <div class="card-body pb-0">
+        <p class="small text-muted">
+            İlanın <strong>zorunlu</strong> yetkinliklerinin tamamına istenen seviyede sahip olan aktif öğrenciler, GNO'ya göre sıralı.
+            {% if not zorunlu_var %}<br><span class="text-warning-emphasis">Bu ilanda zorunlu yetkinlik olmadığı için bütün aktif öğrenciler uygun sayılıyor.</span>{% endif %}
+        </p>
+    </div>
+    {% if uygun_ogrenciler %}
+    <div class="table-responsive">
+        <table class="table table-sm mb-0 align-middle">
+            <thead class="table-light"><tr><th>Öğrenci no</th><th>Ad Soyad</th><th>Bölüm</th><th>Sınıf</th><th>GNO</th></tr></thead>
+            <tbody>
+            {% for o in uygun_ogrenciler %}
+                <tr>
+                    <td>{{ o.ogrenci_no }}</td>
+                    <td><a href="{{ url_for('ogrenciler.detay', ogrenci_id=o.ogrenci_id) }}">{{ o.ogrenci_adi }}</a></td>
+                    <td>{{ o.bolum_adi }}</td><td>{{ o.sinif }}</td><td>{{ o.gno if o.gno is not none else '—' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="card-body text-muted small pt-0">Şartların hepsini karşılayan öğrenci bulunamadı.</div>{% endif %}
+</div>
+{% endblock %}

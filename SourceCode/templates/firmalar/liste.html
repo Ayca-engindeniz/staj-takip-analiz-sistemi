@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block baslik %}Firmalar · Staj Takip{% endblock %}
+
+{% block icerik %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0"><i class="bi bi-building"></i> Firmalar</h1>
+    <a href="{{ url_for('firmalar.yeni') }}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Yeni firma</a>
+</div>
+
+<form method="get" class="card card-body mb-3">
+    <div class="row g-2 align-items-end">
+        <div class="col-md-3">
+            <label class="form-label small">Ara (firma adı, vergi no)</label>
+            <input type="text" name="arama" class="form-control" value="{{ f.arama or '' }}">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Sektör</label>
+            <select name="sektor_id" class="form-select">
+                <option value="">Tümü</option>
+                {% for s in sektorler %}
+                <option value="{{ s.sektor_id }}" {% if f.sektor_id == s.sektor_id %}selected{% endif %}>{{ s.sektor_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Bölge</label>
+            <select name="bolge" class="form-select">
+                <option value="">Tümü</option>
+                {% for b in bolgeler %}
+                <option value="{{ b }}" {% if f.bolge == b %}selected{% endif %}>{{ b }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Şehir</label>
+            <select name="sehir_id" class="form-select">
+                <option value="">Tümü</option>
+                {% for s in sehirler %}
+                <option value="{{ s.sehir_id }}" {% if f.sehir_id == s.sehir_id %}selected{% endif %}>{{ s.sehir_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-1">
+            <label class="form-label small">Durum</label>
+            <select name="aktif" class="form-select">
+                <option value="">Tümü</option>
+                <option value="1" {% if f.aktif == '1' %}selected{% endif %}>Aktif</option>
+                <option value="0" {% if f.aktif == '0' %}selected{% endif %}>Pasif</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label small">Sırala</label>
+            <select name="sirala" class="form-select">
+                {% for kod, ad in [("ad", "Firma adı"), ("ilan", "İlan sayısı"), ("stajyer", "Stajyer sayısı"),
+                                   ("calisan", "Çalışan sayısı"), ("memnuniyet", "Memnuniyet")] %}
+                <option value="{{ kod }}" {% if f.sirala == kod %}selected{% endif %}>{{ ad }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="mt-2 d-flex gap-2">
+        <button class="btn btn-outline-primary btn-sm"><i class="bi bi-funnel"></i> Filtrele</button>
+        <a href="{{ url_for('firmalar.liste') }}" class="btn btn-outline-secondary btn-sm">Temizle</a>
+    </div>
+</form>
+
+{% if firmalar %}
+<div class="table-responsive card">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr><th>Firma</th><th>Sektör</th><th>Şehir</th><th>Çalışan</th><th>İlan</th>
+                <th>Stajyer</th><th>Memnuniyet</th><th>Durum</th><th class="text-end">İşlemler</th></tr>
+        </thead>
+        <tbody>
+        {% for fi in firmalar %}
+            <tr>
+                <td><a href="{{ url_for('firmalar.detay', firma_id=fi.firma_id) }}">{{ fi.firma_adi }}</a></td>
+                <td>{{ fi.sektor_adi }}</td>
+                <td>{{ fi.sehir_adi }}</td>
+                <td>{{ fi.calisan_sayisi }}</td>
+                <td>{{ fi.ilan_sayisi }}</td>
+                <td>{{ fi.stajyer_sayisi }}</td>
+                <td>{% if fi.ortalama_memnuniyet is not none %}<i class="bi bi-star-fill text-warning"></i> {{ fi.ortalama_memnuniyet }}{% else %}—{% endif %}</td>
+                <td>{% if fi.aktif_mi %}<span class="badge text-bg-success">aktif</span>{% else %}<span class="badge text-bg-secondary">pasif</span>{% endif %}</td>
+                <td class="text-end text-nowrap">
+                    <a href="{{ url_for('firmalar.detay', firma_id=fi.firma_id) }}" class="btn btn-sm btn-outline-secondary" title="Detay"><i class="bi bi-eye"></i></a>
+                    <a href="{{ url_for('firmalar.duzenle', firma_id=fi.firma_id) }}" class="btn btn-sm btn-outline-primary" title="Düzenle"><i class="bi bi-pencil"></i></a>
+                    <form method="post" action="{{ url_for('firmalar.sil', firma_id=fi.firma_id) }}" class="d-inline"
+                          onsubmit="return confirm('{{ fi.firma_adi }} silinsin mi?');">
+                        <button class="btn btn-sm btn-outline-danger" title="Sil"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% include "_sayfalama.html" %}
+{% else %}
+<div class="alert alert-info"><i class="bi bi-info-circle"></i> Aradığınız kriterlere uygun firma bulunamadı.</div>
+{% endif %}
+{% endblock %}
