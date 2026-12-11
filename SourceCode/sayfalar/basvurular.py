@@ -68,9 +68,6 @@ def liste():
     if f["arama"]:
         kosullar.append("(ogrenci_no LIKE ? OR ogrenci_adi LIKE ? OR firma_adi LIKE ? OR baslik LIKE ?)")
         parametreler += [f"%{f['arama']}%"] * 4
-    if f["durum"]:
-        kosullar.append("basvuru_durumu = ?")
-        parametreler.append(f["durum"])
     if f["bolum_id"]:
         kosullar.append("bolum_id = ?")
         parametreler.append(f["bolum_id"])
@@ -86,6 +83,12 @@ def liste():
     if f["tarih_bit"]:
         kosullar.append("CAST(basvuru_tarihi AS DATE) <= ?")
         parametreler.append(f["tarih_bit"])
+    # Üstteki özet kartları durum filtresinden bağımsızdır (diğer filtreleri dikkate alır)
+    ozet_where = ("WHERE " + " AND ".join(kosullar)) if kosullar else ""
+    ozet_parametreler = list(parametreler)
+    if f["durum"]:
+        kosullar.append("basvuru_durumu = ?")
+        parametreler.append(f["durum"])
     where = ("WHERE " + " AND ".join(kosullar)) if kosullar else ""
     order_by = SIRALAMALAR.get(f["sirala"], SIRALAMALAR["yeni"])
 
@@ -100,10 +103,10 @@ def liste():
         OFFSET ? ROWS FETCH NEXT ? ROWS ONLY
     """, parametreler + [sayfalama.atla, sayfalama.boyut])
 
-    # Üstteki özet: filtreye uyan başvuruların durumlara göre dağılımı
+    # Üstteki özet: başvuruların durumlara göre dağılımı
     ozet = {r["basvuru_durumu"]: r["sayi"] for r in db.sorgula(f"""
-        SELECT basvuru_durumu, COUNT(*) AS sayi FROM vw_basvuru_detay {where} GROUP BY basvuru_durumu
-    """, parametreler)}
+        SELECT basvuru_durumu, COUNT(*) AS sayi FROM vw_basvuru_detay {ozet_where} GROUP BY basvuru_durumu
+    """, ozet_parametreler)}
 
     return render_template(
         "basvurular/liste.html", basvurular=basvurular, f=f, sayfalama=sayfalama, ozet=ozet,
