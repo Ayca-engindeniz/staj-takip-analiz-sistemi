@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block baslik %}{{ "Yeni öğrenci" if yeni else "Öğrenci düzenle" }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small">
+    <a href="{{ url_for('ogrenciler.liste') }}">Öğrenciler</a> /
+    {{ "Yeni öğrenci" if yeni else v.ad ~ " " ~ v.soyad }}
+</nav>
+<h1 class="h3 mb-3">{{ "Yeni öğrenci" if yeni else "Öğrenci bilgilerini düzenle" }}</h1>
+
+{# Sınır kontrolleri (GNO 0-4, sınıf 1-4 gibi) bilerek tarayıcıda yapılmıyor:
+   kuralları veritabanındaki CHECK kısıtları uygular ve hata mesajı ekranda gösterilir. #}
+<form method="post" class="card card-body">
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label class="form-label">Öğrenci no *</label>
+            <input name="ogrenci_no" class="form-control" maxlength="9" value="{{ v.ogrenci_no or '' }}" placeholder="9 hane, örn. 241041117">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Ad *</label>
+            <input name="ad" class="form-control" value="{{ v.ad or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Soyad *</label>
+            <input name="soyad" class="form-control" value="{{ v.soyad or '' }}">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Durum</label>
+            <select name="durum" class="form-select">
+                {% for d in ["aktif", "mezun", "pasif"] %}
+                <option value="{{ d }}" {% if v.durum == d %}selected{% endif %}>{{ d }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-4">
+            <label class="form-label">E-posta *</label>
+            <input name="eposta" class="form-control" value="{{ v.eposta or '' }}" placeholder="numara@ogr.universite.edu.tr">
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Telefon</label>
+            <input name="telefon" class="form-control" maxlength="15" value="{{ v.telefon or '' }}" placeholder="05XXXXXXXXX">
+        </div>
+        <div class="col-md-5">
+            <label class="form-label">Bölüm *</label>
+            <select name="bolum_id" class="form-select">
+                <option value="">Seçin...</option>
+                {% for b in bolumler %}
+                <option value="{{ b.bolum_id }}" {% if v.bolum_id == b.bolum_id %}selected{% endif %}>{{ b.bolum_adi }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Sınıf *</label>
+            <input name="sinif" class="form-control" value="{{ v.sinif if v.sinif is not none else '' }}" placeholder="1-4">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">GNO</label>
+            <input name="gno" class="form-control" value="{{ v.gno if v.gno is not none else '' }}" placeholder="0.00-4.00">
+        </div>
+        <div class="col-md-2">
+            <label class="form-label">Giriş yılı *</label>
+            <input name="giris_yili" class="form-control" value="{{ v.giris_yili or '' }}" placeholder="örn. 2024">
+        </div>
+    </div>
+    <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary"><i class="bi bi-check-lg"></i> Kaydet</button>
+        <a href="{{ url_for('ogrenciler.detay', ogrenci_id=v.ogrenci_id) if not yeni else url_for('ogrenciler.liste') }}"
+           class="btn btn-outline-secondary">Vazgeç</a>
+    </div>
+    <p class="text-muted small mt-3 mb-0">* işaretli alanlar zorunludur.</p>
+</form>
+{% endblock %}

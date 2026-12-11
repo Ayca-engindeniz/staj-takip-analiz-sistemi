@@ -1,0 +1,24 @@
+{# Listelerin altındaki sayfa numaraları. Kullanım: {% include "_sayfalama.html" %} #}
+{% if sayfalama.sayfa_sayisi > 1 %}
+{% set args = request.args.to_dict() %}
+<nav class="d-flex justify-content-between align-items-center mt-3">
+    <span class="text-muted small">
+        Toplam {{ sayfalama.toplam }} kayıt &middot; Sayfa {{ sayfalama.sayfa }} / {{ sayfalama.sayfa_sayisi }}
+    </span>
+    <ul class="pagination pagination-sm mb-0">
+        <li class="page-item {% if sayfalama.sayfa == 1 %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for(request.endpoint, **dict(args, sayfa=sayfalama.sayfa - 1)) }}">&laquo; Önceki</a>
+        </li>
+        {% for s in range([1, sayfalama.sayfa - 2]|max, [sayfalama.sayfa_sayisi, sayfalama.sayfa + 2]|min + 1) %}
+        <li class="page-item {% if s == sayfalama.sayfa %}active{% endif %}">
+            <a class="page-link" href="{{ url_for(request.endpoint, **dict(args, sayfa=s)) }}">{{ s }}</a>
+        </li>
+        {% endfor %}
+        <li class="page-item {% if sayfalama.sayfa == sayfalama.sayfa_sayisi %}disabled{% endif %}">
+            <a class="page-link" href="{{ url_for(request.endpoint, **dict(args, sayfa=sayfalama.sayfa + 1)) }}">Sonraki &raquo;</a>
+        </li>
+    </ul>
+</nav>
+{% else %}
+<p class="text-muted small mt-3">Toplam {{ sayfalama.toplam }} kayıt</p>
+{% endif %}

@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block baslik %}{{ o.ad }} {{ o.soyad }} · Staj Takip{% endblock %}
+
+{% block icerik %}
+<nav class="mb-2 small"><a href="{{ url_for('ogrenciler.liste') }}">Öğrenciler</a> / {{ o.ad }} {{ o.soyad }}</nav>
+
+<div class="d-flex justify-content-between align-items-start mb-3">
+    <div>
+        <h1 class="h3 mb-1">{{ o.ad }} {{ o.soyad }}</h1>
+        <div class="text-muted">{{ o.ogrenci_no }} &middot; {{ o.bolum_adi }} &middot; {{ o.sinif }}. sınıf</div>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('ogrenciler.duzenle', ogrenci_id=o.ogrenci_id) }}" class="btn btn-outline-primary">
+            <i class="bi bi-pencil"></i> Düzenle
+        </a>
+        <form method="post" action="{{ url_for('ogrenciler.sil', ogrenci_id=o.ogrenci_id) }}"
+              onsubmit="return confirm('Bu öğrenci silinsin mi?');">
+            <button class="btn btn-outline-danger"><i class="bi bi-trash"></i> Sil</button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Öğrenci bilgileri</div>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Fakülte</span>{{ o.fakulte_adi }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">E-posta</span>{{ o.eposta }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Telefon</span>{{ o.telefon or '—' }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">GNO</span>{{ o.gno if o.gno is not none else 'Henüz yok' }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Giriş yılı</span>{{ o.giris_yili }}</li>
+                <li class="list-group-item d-flex justify-content-between"><span class="text-muted">Durum</span>{{ o.durum }}</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card h-100">
+            <div class="card-header">Zorunlu staj durumu</div>
+            <div class="card-body">
+                {% set oran = [100, (100 * tamamlanan_gun / o.zorunlu_staj_gunu)|round|int]|min %}
+                <div class="d-flex justify-content-between small mb-1">
+                    <span>Tamamlanan: <strong>{{ tamamlanan_gun }}</strong> iş günü</span>
+                    <span>Zorunlu: {{ o.zorunlu_staj_gunu }} iş günü</span>
+                </div>
+                <div class="progress mb-3" style="height: 10px;">
+                    <div class="progress-bar {% if oran >= 100 %}bg-success{% endif %}" style="width: {{ oran }}%"></div>
+                </div>
+                <div class="small text-muted mb-2">Yetkinlikler</div>
+                {% for y in yetkinlikler %}
+                <span class="badge rounded-pill text-bg-light border me-1 mb-1">{{ y.yetkinlik_adi }} <span class="text-muted">{{ y.seviye }}/5</span></span>
+                {% else %}
+                <span class="text-muted small">Kayıtlı yetkinlik yok.</span>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-header">Başvurular ({{ basvurular|length }})</div>
+    {% if basvurular %}
+    <div class="table-responsive">
+        <table class="table table-sm mb-0 align-middle">
+            <thead class="table-light"><tr><th>Tarih</th><th>İlan</th><th>Firma</th><th>Şehir</th><th>Tür</th><th>Durum</th></tr></thead>
+            <tbody>
+            {% for b in basvurular %}
+                {% set renk = {"kabul": "success", "red": "danger", "beklemede": "warning", "geri çekildi": "secondary"}[b.basvuru_durumu] %}
+                <tr>
+                    <td>{{ b.basvuru_tarihi.strftime('%d.%m.%Y') }}</td><td>{{ b.baslik }}</td><td>{{ b.firma_adi }}</td>
+                    <td>{{ b.sehir_adi }}</td><td>{{ b.staj_turu }}</td>
+                    <td><span class="badge text-bg-{{ renk }}">{{ b.basvuru_durumu }}</span></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="card-body text-muted small">Bu öğrencinin başvurusu yok.</div>{% endif %}
+</div>
+
+<div class="card">
+    <div class="card-header">Stajlar ({{ stajlar|length }})</div>
+    {% if stajlar %}
+    <div class="table-responsive">
+        <table class="table table-sm mb-0 align-middle">
+            <thead class="table-light"><tr><th>Firma</th><th>Pozisyon</th><th>Tarihler</th><th>İş günü</th><th>Durum</th><th>Genel puan</th><th>Sonuç</th></tr></thead>
+            <tbody>
+            {% for s in stajlar %}
+                <tr>
+                    <td>{{ s.firma_adi }}</td><td>{{ s.baslik }}</td>
+                    <td>{{ s.baslangic_tarihi.strftime('%d.%m.%Y') }} – {{ s.bitis_tarihi.strftime('%d.%m.%Y') }}</td>
+                    <td>{{ s.is_gunu }}</td><td>{{ s.staj_durumu }}</td>
+                    <td>{{ s.genel_puan if s.genel_puan is not none else '—' }}</td><td>{{ s.sonuc or '—' }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}<div class="card-body text-muted small">Bu öğrencinin staj kaydı yok.</div>{% endif %}
+</div>
+{% endblock %}
