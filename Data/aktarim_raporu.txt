@@ -1,5 +1,5 @@
 VERİ AKTARIM RAPORU
-Aktarım tarihi : 11.12.2026 13:39:32
+Aktarım tarihi : 11.12.2026 18:53:40
 Kaynak         : Data/*.csv (Scripts/veri_uret.py ile üretildi)
 Hedef          : .\SQLEXPRESS / StajTakipDB
 
